@@ -1,51 +1,29 @@
 ---
-const links = [
-  {
-    icon: '✉',
-    label: 'Email',
-    value: 'kshyatisekhar.dev@gmail.com',
-    href: 'mailto:kshyatisekhar.dev@gmail.com',
-  },
-  {
-    icon: 'in',
-    label: 'LinkedIn',
-    value: 'Kshyatisekhar Panda',
-    href: 'https://www.linkedin.com/in/kshyatisekhar-panda-589973145/',
-  },
-  {
-    icon: '💻',
-    label: 'GitHub',
-    value: 'kshyatisekhar-panda',
-    href: 'https://github.com/kshyatisekhar-panda',
-  },
-  {
-    icon: '▶',
-    label: 'YouTube',
-    value: '@imhumanpanda_',
-    href: 'https://youtube.com/@imhumanpanda_',
-  },
-  {
-    icon: '📸',
-    label: 'Instagram (Sports)',
-    value: '@sportsandme_',
-    href: 'https://www.instagram.com/sportsandme_/',
-  },
-];
+import Icon from './Icon.astro';
+import { person, links } from '../data/profile';
+
+const channels = [
+  { label: 'LinkedIn', href: links.linkedin, icon: 'linkedin' },
+  { label: 'GitHub', href: links.github, icon: 'github' },
+  { label: 'dev.to', href: links.devto, icon: 'devto' },
+  { label: 'YouTube', href: links.youtube, icon: 'youtube' },
+] as const;
 ---
 
-<section class="section contact" id="contact">
+<section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="container">
-    <h2 class="section-title fade-in">Let's Connect</h2>
-    <p class="section-subtitle fade-in">
-      Whether you're a recruiter, a fellow developer, or just someone who wants to chat about cricket
-      — I'd love to hear from you.
+    <span class="eyebrow">07</span>
+    <h2 class="contact-title" id="contact-title">Let's talk.</h2>
+    <p>
+      Whether it's about a project, something I wrote or cricket, I'm happy to hear from you. Email is
+      the quickest way to reach me.
     </p>
-    <div class="contact-links fade-in">
-      {links.map((link) => (
-        <a href={link.href} target="_blank" rel="noopener" class="contact-card">
-          <div class="contact-icon">{link.icon}</div>
-          <span class="contact-label">{link.label}</span>
-          <span class="contact-value">{link.value}</span>
+    <a class="contact-email" href={`mailto:${person.email}`}>{person.email}</a>
+    <div class="contact-links">
+      {channels.map((channel) => (
+        <a href={channel.href} target="_blank" rel="noopener">
+          <Icon name={channel.icon} />
+          {channel.label}
         </a>
       ))}
     </div>

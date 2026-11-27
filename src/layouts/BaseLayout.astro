@@ -1,83 +1,115 @@
 ---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { person } from '../data/profile';
+
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
+  current?: string;
+  type?: 'website' | 'article';
 }
 
-const { title, description = 'Full Stack Developer based in Stockholm, Sweden. 7+ years of experience in JavaScript, TypeScript, React, Node.js, and Cloud.' } = Astro.props;
+const {
+  title,
+  description = `${person.role} in ${person.location}. ${person.summary}`,
+  current,
+  type = 'website',
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${person.name}` : `${person.name} · ${person.role}`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={person.name} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <title>{title}</title>
     <script is:inline>
-      // Apply saved theme immediately to prevent flash
-      (function() {
-        const saved = localStorage.getItem('theme');
-        if (saved === 'light' || (!saved && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-          document.documentElement.classList.add('light');
-        }
+      (function () {
+        var root = document.documentElement;
+        root.classList.remove('no-js');
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+        } catch (e) {}
       })();
     </script>
   </head>
   <body>
-    <slot />
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header current={current} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
     <script>
-      // Navbar scroll effect
-      const navbar = document.getElementById('navbar');
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-          navbar?.classList.add('scrolled');
-        } else {
-          navbar?.classList.remove('scrolled');
-        }
-      });
+      const header = document.getElementById('siteHeader');
+      const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
 
-      // Mobile nav toggle
-      const navToggle = document.getElementById('navToggle');
+      const menuBtn = document.getElementById('menuBtn');
       const navLinks = document.getElementById('navLinks');
-      navToggle?.addEventListener('click', () => {
-        navLinks?.classList.toggle('open');
+      menuBtn?.addEventListener('click', () => {
+        const open = navLinks?.classList.toggle('open') ?? false;
+        menuBtn.setAttribute('aria-expanded', String(open));
       });
-
-      // Close mobile nav on link click
-      navLinks?.querySelectorAll('a').forEach((link) => {
+      navLinks?.querySelectorAll('a').forEach((link) =>
         link.addEventListener('click', () => {
-          navLinks?.classList.remove('open');
-        });
-      });
-
-      // Intersection Observer for fade-in animations
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-            }
-          });
-        },
-        { threshold: 0.1 }
+          navLinks.classList.remove('open');
+          menuBtn?.setAttribute('aria-expanded', 'false');
+        })
       );
 
-      document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
-
-      // Theme toggle
-      const themeToggle = document.getElementById('themeToggle');
-      themeToggle?.addEventListener('click', () => {
-        const isLight = document.documentElement.classList.toggle('light');
-        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      const root = document.documentElement;
+      document.getElementById('themeBtn')?.addEventListener('click', () => {
+        const explicit = root.getAttribute('data-theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = explicit ? explicit === 'dark' : systemDark;
+        const next = isDark ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
       });
+
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+        );
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('visible'));
+      }
     </script>
   </body>
 </html>

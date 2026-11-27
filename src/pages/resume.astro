@@ -1,83 +1,98 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { person, links, experience, earlyExperience, education, skills } from '../data/profile';
+
+const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 
-<BaseLayout title="Resume — Kshyatisekhar Panda">
-  <nav class="resume-nav">
-    <div class="resume-nav-inner">
-      <a href="/" class="nav-logo">KP<span class="accent">.</span></a>
-      <div class="resume-actions">
-        <a href="/resume.pdf" download class="btn btn-primary">Download PDF</a>
-        <a href="/" class="btn btn-outline">Back to Portfolio</a>
-      </div>
+<BaseLayout title="Résumé" current="resume" description={`Résumé of ${person.name}, ${person.title} in ${person.location}.`}>
+  <div class="resume">
+    <div class="resume-toolbar">
+      <span>This page prints cleanly on A4 and Letter.</span>
+      <button class="btn btn-primary btn-sm" type="button" id="printBtn">
+        <Icon name="download" />
+        Save as PDF
+      </button>
     </div>
-  </nav>
 
-  <main class="resume-viewer">
-    <object data="/resume.pdf" type="application/pdf" class="resume-embed">
-      <div class="resume-fallback">
-        <p>Your browser doesn't support PDF previews.</p>
-        <a href="/resume.pdf" download class="btn btn-primary">Download PDF instead</a>
-      </div>
-    </object>
-  </main>
+    <article class="resume-sheet">
+      <header class="resume-header">
+        <h1 class="resume-name">{person.name}</h1>
+        <p class="resume-role">{person.title} · {person.location}</p>
+        <div class="resume-contact">
+          <a href={`mailto:${person.email}`}>{person.email}</a>
+          <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a href={links.github} target="_blank" rel="noopener">{display(links.github)}</a>
+        </div>
+      </header>
+
+      <section class="resume-section">
+        <h2>Summary</h2>
+        <p>{person.summary}</p>
+      </section>
+
+      <section class="resume-section">
+        <h2>Experience</h2>
+        {experience.map((employer) => (
+          <div class="resume-employer">
+            <div class="resume-employer-head">
+              <strong>{employer.company}</strong>
+              <span>{employer.location} · {employer.period}</span>
+            </div>
+            <ul class="resume-roles">
+              {employer.roles.map((role) => (
+                <li>
+                  <span>{role.title}</span>
+                  <span>{role.period}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section class="resume-section">
+        <h2>Skills</h2>
+        <dl class="resume-skills">
+          {skills
+            .filter((row) => row.group !== 'Exploring')
+            .map((row) => (
+              <>
+                <dt>{row.group}</dt>
+                <dd>{row.items.join(', ')}</dd>
+              </>
+            ))}
+        </dl>
+      </section>
+
+      <section class="resume-section">
+        <h2>Education</h2>
+        <div class="resume-employer-head">
+          <strong>{education.degree}</strong>
+          <span>{education.period}</span>
+        </div>
+        <div class="resume-early"><p>{education.school}, {education.location}</p></div>
+      </section>
+
+      <section class="resume-section">
+        <h2>Internships</h2>
+        <ul class="resume-early">
+          {earlyExperience.map((item) => (
+            <li>
+              <div class="resume-employer-head">
+                <strong>{item.title}, {item.company}</strong>
+                <span>{item.period}</span>
+              </div>
+              <p>{item.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </article>
+  </div>
 </BaseLayout>
 
-<style>
-  .resume-nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    background: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
-    padding: 12px 0;
-  }
-
-  .resume-nav-inner {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 0 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .resume-actions {
-    display: flex;
-    gap: 12px;
-  }
-
-  .resume-viewer {
-    padding-top: 72px;
-    height: 100vh;
-    display: flex;
-  }
-
-  .resume-embed {
-    width: 100%;
-    flex: 1;
-    border: none;
-  }
-
-  .resume-fallback {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    height: 100%;
-    width: 100%;
-    text-align: center;
-    color: var(--color-text-muted);
-    font-size: 1.05rem;
-  }
-
-  @media (max-width: 768px) {
-    .resume-actions .btn {
-      padding: 10px 16px;
-      font-size: 0.85rem;
-    }
-  }
-</style>
+<script>
+  document.getElementById('printBtn')?.addEventListener('click', () => window.print());
+</script>

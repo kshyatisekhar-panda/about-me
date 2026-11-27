@@ -1,9 +1,14 @@
 ---
-
+import { person, links } from '../data/profile';
 ---
 
-<footer class="footer">
-  <div class="container">
-    <p>&copy; {new Date().getFullYear()} Kshyatisekhar Panda. Built with passion &amp; clean code.</p>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>&copy; {new Date().getFullYear()} {person.name} · {person.location}</span>
+    <span>
+      <a href={links.github} target="_blank" rel="noopener">GitHub</a> ·
+      <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="/blog">Writing</a>
+    </span>
   </div>
 </footer>

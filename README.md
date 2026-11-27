@@ -31,7 +31,7 @@ It's a different mental model from what I'm used to with Next.js, and that was t
 | Framework   | Astro v6                          |
 | Language    | TypeScript (strict mode)          |
 | Styling     | Vanilla CSS (custom properties)   |
-| Fonts       | Inter + Space Grotesk (Google)    |
+| Fonts       | Instrument Serif, Inter, JetBrains Mono |
 | Deployment  | Static build (deploy anywhere)    |
 | Dev Tool    | Claude Code (AI pair programming) |
 
