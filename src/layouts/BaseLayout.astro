@@ -8,6 +8,8 @@ interface Props {
   description?: string;
   current?: string;
   type?: 'website' | 'article';
+  overlayHeader?: boolean;
+  image?: string;
 }
 
 const {
@@ -15,14 +17,17 @@ const {
   description = `${person.role} in ${person.location}. ${person.summary}`,
   current,
   type = 'website',
+  overlayHeader = false,
+  image = '/photos/kiruna-aurora-1200.jpg',
 } = Astro.props;
 
-const fullTitle = title ? `${title} · ${person.name}` : `${person.name} · ${person.role}`;
+const fullTitle = title ? `${title} · ${person.name}` : `${person.name}, ${person.role.toLowerCase()} in Stockholm`;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImage = Astro.site ? new URL(image, Astro.site).href : image;
 ---
 
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,84 +38,27 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
     {canonical && <meta property="og:url" content={canonical} />}
-    <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap"
       rel="stylesheet"
     />
-    <script is:inline>
-      (function () {
-        var root = document.documentElement;
-        root.classList.remove('no-js');
-        try {
-          var saved = localStorage.getItem('theme');
-          if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-        } catch (e) {}
-      })();
-    </script>
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header current={current} />
+    <Header current={current} overlay={overlayHeader} />
     <main id="main">
       <slot />
     </main>
     <Footer />
-    <script>
-      const header = document.getElementById('siteHeader');
-      const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-
-      const menuBtn = document.getElementById('menuBtn');
-      const navLinks = document.getElementById('navLinks');
-      menuBtn?.addEventListener('click', () => {
-        const open = navLinks?.classList.toggle('open') ?? false;
-        menuBtn.setAttribute('aria-expanded', String(open));
-      });
-      navLinks?.querySelectorAll('a').forEach((link) =>
-        link.addEventListener('click', () => {
-          navLinks.classList.remove('open');
-          menuBtn?.setAttribute('aria-expanded', 'false');
-        })
-      );
-
-      const root = document.documentElement;
-      document.getElementById('themeBtn')?.addEventListener('click', () => {
-        const explicit = root.getAttribute('data-theme');
-        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const isDark = explicit ? explicit === 'dark' : systemDark;
-        const next = isDark ? 'light' : 'dark';
-        root.setAttribute('data-theme', next);
-        try {
-          localStorage.setItem('theme', next);
-        } catch (e) {}
-      });
-
-      const reveals = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
-        );
-        reveals.forEach((el) => observer.observe(el));
-      } else {
-        reveals.forEach((el) => el.classList.add('visible'));
-      }
-    </script>
   </body>
 </html>
 

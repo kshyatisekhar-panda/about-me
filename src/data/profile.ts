@@ -162,11 +162,22 @@ export const projects = [
   },
 ];
 
+// All photos are the site owner's own. Exported from /originals with metadata stripped.
+export const heroPhoto = {
+  src: '/photos/kiruna-aurora-2400.jpg',
+  srcSmall: '/photos/kiruna-aurora-1200.jpg',
+  alt: 'Green northern lights swirling across a night sky',
+  caption: 'Northern lights, Kiruna',
+};
+
+export const breakPhoto = {
+  src: '/photos/trollstigen-2400.jpg',
+  srcSmall: '/photos/trollstigen-1200.jpg',
+  alt: 'The Trollstigen mountain road zigzagging down a green valley between steep cliffs',
+  caption: 'Trollstigen, Norway',
+};
+
 export const photos = [
-  { src: '/travel/travel-1.jpg', alt: 'Trollstigen mountain road winding down a green valley', location: 'Trollstigen, Norway' },
-  { src: '/travel/travel-2.jpg', alt: 'Northern lights over a dark landscape', location: 'Kiruna, Sweden' },
-  { src: '/travel/travel-3.jpg', alt: 'Green and blue aurora curtains in the night sky', location: 'Abisko, Sweden' },
-  { src: '/travel/travel-4.jpg', alt: 'Sunset over the Stockholm skyline', location: 'Stockholm, Sweden' },
-  { src: '/travel/pixel-raw.jpg', alt: 'Colourful kayaks lined up by a fjord with mountains behind', location: 'Norwegian fjords' },
-  { src: '/travel/travel-5.jpg', alt: 'Campfire beside a frozen lake in winter', location: 'Sweden' },
-];
+  { src: '/photos/abisko-aurora-1000.jpg', alt: 'Tall green aurora curtains over clouds at night', location: 'Abisko, Sweden', tall: true },
+  { src: '/photos/winter-campfire-1400.jpg', alt: 'A group in hi-vis vests around a campfire on snow beside a frozen lake', location: 'Winter camp, Sweden', tall: false },
+  { src: '/photos/stockholm-dusk-1400.jpg', alt: 'Orange and violet dusk sky over the Stockholm treeline', location: 'Dusk, Stockholm', tall: false },];

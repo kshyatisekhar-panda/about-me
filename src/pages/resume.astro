@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Icon from '../components/Icon.astro';
 import { person, links, experience, earlyExperience, education, skills } from '../data/profile';
 
 const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -8,37 +7,34 @@ const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
 
 <BaseLayout title="Résumé" current="resume" description={`Résumé of ${person.name}, ${person.title} in ${person.location}.`}>
   <div class="resume">
-    <div class="resume-toolbar">
-      <span>This page prints cleanly on A4 and Letter.</span>
-      <button class="btn btn-primary btn-sm" type="button" id="printBtn">
-        <Icon name="download" />
-        Save as PDF
-      </button>
+    <div class="resume-bar">
+      <span>Prints cleanly on A4 and Letter.</span>
+      <button class="print-btn" type="button" id="printBtn">Save as PDF</button>
     </div>
 
-    <article class="resume-sheet">
-      <header class="resume-header">
-        <h1 class="resume-name">{person.name}</h1>
-        <p class="resume-role">{person.title} · {person.location}</p>
-        <div class="resume-contact">
-          <a href={`mailto:${person.email}`}>{person.email}</a>
-          <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-          <a href={links.github} target="_blank" rel="noopener">{display(links.github)}</a>
-        </div>
-      </header>
+    <header>
+      <h1>{person.name}</h1>
+      <p class="resume-role">{person.title}, {person.location}</p>
+      <p class="resume-contact">
+        <a href={`mailto:${person.email}`}>{person.email}</a>
+        <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={links.github} target="_blank" rel="noopener">{display(links.github)}</a>
+      </p>
+    </header>
 
-      <section class="resume-section">
-        <h2>Summary</h2>
-        <p>{person.summary}</p>
-      </section>
+    <section class="resume-section">
+      <h2>Summary</h2>
+      <div><p>{person.summary}</p></div>
+    </section>
 
-      <section class="resume-section">
-        <h2>Experience</h2>
+    <section class="resume-section">
+      <h2>Experience</h2>
+      <div>
         {experience.map((employer) => (
-          <div class="resume-employer">
-            <div class="resume-employer-head">
+          <div class="resume-job">
+            <div class="resume-job-head">
               <strong>{employer.company}</strong>
-              <span>{employer.location} · {employer.period}</span>
+              <span>{employer.location}</span>
             </div>
             <ul class="resume-roles">
               {employer.roles.map((role) => (
@@ -50,46 +46,48 @@ const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
             </ul>
           </div>
         ))}
-      </section>
+      </div>
+    </section>
 
-      <section class="resume-section">
-        <h2>Skills</h2>
-        <dl class="resume-skills">
-          {skills
-            .filter((row) => row.group !== 'Exploring')
-            .map((row) => (
-              <>
-                <dt>{row.group}</dt>
-                <dd>{row.items.join(', ')}</dd>
-              </>
-            ))}
-        </dl>
-      </section>
+    <section class="resume-section">
+      <h2>Skills</h2>
+      <dl class="resume-skills">
+        {skills
+          .filter((row) => row.group !== 'Exploring')
+          .map((row) => (
+            <div>
+              <dt>{row.group}</dt>
+              <dd>{row.items.join(', ')}</dd>
+            </div>
+          ))}
+      </dl>
+    </section>
 
-      <section class="resume-section">
-        <h2>Education</h2>
-        <div class="resume-employer-head">
+    <section class="resume-section">
+      <h2>Education</h2>
+      <div class="resume-job">
+        <div class="resume-job-head">
           <strong>{education.degree}</strong>
           <span>{education.period}</span>
         </div>
-        <div class="resume-early"><p>{education.school}, {education.location}</p></div>
-      </section>
+        <p class="resume-dim">{education.school}, {education.location}</p>
+      </div>
+    </section>
 
-      <section class="resume-section">
-        <h2>Internships</h2>
-        <ul class="resume-early">
-          {earlyExperience.map((item) => (
-            <li>
-              <div class="resume-employer-head">
-                <strong>{item.title}, {item.company}</strong>
-                <span>{item.period}</span>
-              </div>
-              <p>{item.description}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </article>
+    <section class="resume-section">
+      <h2>Internships</h2>
+      <div>
+        {earlyExperience.map((item) => (
+          <div class="resume-job">
+            <div class="resume-job-head">
+              <strong>{item.title}, {item.company}</strong>
+              <span>{item.period}</span>
+            </div>
+            <p class="resume-dim">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
   </div>
 </BaseLayout>
 

@@ -1,46 +1,33 @@
 ---
-import Icon from './Icon.astro';
 import { person } from '../data/profile';
 
 interface Props {
   current?: string;
+  overlay?: boolean;
 }
 
-const { current } = Astro.props;
+const { current, overlay = false } = Astro.props;
 
 const items = [
-  { label: 'About', href: '/#about', key: 'about' },
-  { label: 'Experience', href: '/#experience', key: 'experience' },
-  { label: 'Projects', href: '/#projects', key: 'projects' },
-  { label: 'Writing', href: '/blog', key: 'blog' },
-  { label: 'Contact', href: '/#contact', key: 'contact' },
+  { label: 'Work', href: '/#work', key: 'work', hideSmall: true },
+  { label: 'Projects', href: '/#projects', key: 'projects', hideSmall: true },
+  { label: 'Writing', href: '/blog', key: 'blog', hideSmall: false },
+  { label: 'Résumé', href: '/resume', key: 'resume', hideSmall: false },
+  { label: 'Contact', href: '/#contact', key: 'contact', hideSmall: false },
 ];
 ---
 
-<header class="site-header" id="siteHeader">
-  <div class="header-inner">
-    <a href="/" class="wordmark" aria-label={`${person.name}, home`}>
-      <span class="wordmark-mark" aria-hidden="true">K</span>
-      <span class="wordmark-text">{person.name}</span>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <ul class="nav-links" id="navLinks">
+<header class:list={['site-header', { 'on-photo': overlay }]}>
+  <div class="wrap">
+    <a href="/" class="site-name">{person.name}</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
         {items.map((item) => (
-          <li>
+          <li class:list={{ 'hide-sm': item.hideSmall }}>
             <a href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a>
           </li>
         ))}
       </ul>
-      <div class="nav-actions">
-        <a href="/resume" class="btn btn-ghost btn-sm" aria-current={current === 'resume' ? 'page' : undefined}>Résumé</a>
-        <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch colour theme">
-          <Icon name="moon" class="icon-moon" />
-          <Icon name="sun" class="icon-sun" />
-        </button>
-        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
-          <Icon name="menu" />
-        </button>
-      </div>
     </nav>
   </div>
 </header>

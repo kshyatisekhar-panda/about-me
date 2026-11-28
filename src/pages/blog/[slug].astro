@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Icon from '../../components/Icon.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -37,39 +36,24 @@ if (post.data.devtoUrl) {
 
 <BaseLayout title={post.data.title} description={post.data.description} current="blog" type="article">
   <article class="article">
-    <a href="/blog" class="article-back">
-      <Icon name="arrow-left" size={14} />
-      All writing
-    </a>
-
-    <header class="article-head">
-      <div class="article-meta">
-        <time datetime={post.data.date}>{formattedDate}</time>
-        {post.data.devtoUrl && (
-          <>
-            <span aria-hidden="true">·</span>
-            <a class="text-link" href={post.data.devtoUrl} target="_blank" rel="noopener">Also published on dev.to</a>
-          </>
-        )}
-      </div>
-      <h1 class="article-title">{post.data.title}</h1>
-      <p class="article-desc">{post.data.description}</p>
-      <div class="tag-row">
-        {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
-      </div>
-    </header>
+    <p class="article-meta">
+      <time datetime={post.data.date}>{formattedDate}</time>
+      {post.data.devtoUrl && (
+        <> · <a href={post.data.devtoUrl} target="_blank" rel="noopener">also on dev.to</a></>
+      )}
+    </p>
+    <h1 class="article-title">{post.data.title}</h1>
+    <p class="article-desc">{post.data.description}</p>
 
     <div class="article-body">
       {devtoHtml ? <Fragment set:html={devtoHtml} /> : <Content />}
     </div>
 
     <footer class="article-foot">
+      <a href="/blog">All writing</a>
       {post.data.devtoUrl && (
-        <a href={post.data.devtoUrl} target="_blank" rel="noopener" class="btn btn-primary">
-          Comment on dev.to
-        </a>
+        <a href={post.data.devtoUrl} target="_blank" rel="noopener">Comment on dev.to</a>
       )}
-      <a href="/blog" class="btn btn-ghost">More writing</a>
     </footer>
   </article>
 </BaseLayout>
