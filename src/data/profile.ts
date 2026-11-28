@@ -127,6 +127,18 @@ export const featured = [
       'Retrieval augmented generation in about 750 lines of Python with no LangChain, no LlamaIndex and no vector database. BM25 and dense embeddings are fused with reciprocal rank fusion, and every step is measured: hybrid retrieval finds the right page in the top 10 for 37 of 38 eval questions.',
     tech: ['Python', 'numpy', 'sentence-transformers', 'Claude'],
     links: [{ label: 'Source', url: 'https://github.com/kshyatisekhar-panda/rag-from-scratch' }],
+    evidence: {
+      kind: 'table',
+      caption: 'Retrieval eval on 38 labelled questions over the FastAPI docs. Laptop CPU.',
+      head: ['Retriever', 'hit@1', 'hit@3', 'hit@10', 'MRR', 'Latency'],
+      rows: [
+        ['BM25', '0.55', '0.71', '0.89', '0.659', '1 ms'],
+        ['Dense', '0.66', '0.87', '0.92', '0.769', '17 ms'],
+        ['Hybrid (RRF)', '0.66', '0.82', '0.97', '0.761', '20 ms'],
+        ['Hybrid + rerank', '0.68', '0.92', '1.00', '0.806', '2.2 s'],
+      ],
+      highlight: 3,
+    },
   },
   {
     title: 'Claude SEO Kit',
@@ -136,15 +148,33 @@ export const featured = [
       'Point it at a website and it crawls, runs 75 checks across six areas, scores them and says what to fix first. It can then fix the issues in your code, keep them out with a CI check and produce a branded report.',
     tech: ['Python', 'Claude Code', 'BeautifulSoup'],
     links: [{ label: 'Source', url: 'https://github.com/kshyatisekhar-panda/claude-seo-kit' }],
+    evidence: {
+      kind: 'terminal',
+      caption: 'Installs from inside Claude Code. No global packages.',
+      lines: [
+        { prompt: true, text: '/plugin install claude-seo-kit@claude-seo-kit' },
+        { prompt: true, text: '/seo-kit audit https://example.com' },
+        { prompt: false, text: 'Crawl, score six areas, prioritised plan' },
+        { prompt: true, text: '/seo-kit technical https://example.com' },
+        { prompt: false, text: 'Indexability, canonicals, redirects, hreflang, robots.txt' },
+      ],
+    },
   },
   {
     title: 'Fikarutten',
     year: '2026',
     context: 'Live',
     description:
-      'A bilingual Swedish and English guide to cafes in Stockholm, Göteborg and Malmö, built for search. It is strict about truth: addresses and opening hours are never guessed, no ratings are invented, and structured data only describes what has been verified.',
+      'A bilingual Swedish and English guide to 56 cafes across Stockholm, Gothenburg, Malmö and Uppsala, built for search. It is strict about truth: addresses and opening hours are never guessed, no ratings are invented, and structured data only describes what has been verified.',
     tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind'],
     links: [{ label: 'Visit', url: 'https://cafe-navigator-sverige.vercel.app' }],
+    evidence: {
+      kind: 'image',
+      src: '/work/fikarutten.jpg',
+      alt: 'The Fikarutten homepage: Sweden\'s best cafes, city by city, with a cardamom bun and city buttons',
+      caption: 'The live site, November 2026.',
+      href: 'https://cafe-navigator-sverige.vercel.app',
+    },
   },
   {
     title: 'AI Governance Gateway',
@@ -154,6 +184,16 @@ export const featured = [
       'A firewall for AI. Every LLM request passes through Kong and a TypeScript governance layer that masks personal data, blocks prompt injection, enforces team budgets, routes models and keeps an audit trail for compliance. Built with a small team.',
     tech: ['Kong', 'TypeScript', 'Express', 'Docker'],
     links: [{ label: 'Source', url: 'https://github.com/kshyatisekhar-panda/ai-governance-kong' }],
+    evidence: {
+      kind: 'flow',
+      caption: 'Every request takes the same path. Nothing reaches a model without passing both layers.',
+      steps: [
+        { name: 'App', detail: 'chat, case form' },
+        { name: 'Kong', detail: 'auth, rate limit, prompt guard' },
+        { name: 'Governance', detail: 'PII mask, budget, routing, audit' },
+        { name: 'LLM', detail: 'via OpenRouter' },
+      ],
+    },
   },
   {
     title: 'Component Sourcing Compass',
@@ -163,6 +203,17 @@ export const featured = [
       'MCP tools that let an LLM answer manufacturing questions in plain language, starting with what is in a product and what it costs. Supplier price history and compliance checks are the next layers. Built with a small team on schema validated bill of materials data.',
     tech: ['TypeScript', 'MCP SDK', 'Zod', 'OpenRouter'],
     links: [{ label: 'Source', url: 'https://github.com/kshyatisekhar-panda/component-sourcing-compass' }],
+    evidence: {
+      kind: 'chat',
+      caption: 'A real exchange against the seed data, answered through the MCP tools.',
+      turns: [
+        { who: 'You', text: 'What components are in the Atlas Copco LE 3 and what does it cost?' },
+        {
+          who: 'Cline',
+          text: 'The LE 3 contains an aluminium housing (1×, €42.50), a 3kW three phase motor (1×, €187.00) and 12mm brass check valves (2×, €8.25 each). BOM cost: €245.50.',
+        },
+      ],
+    },
   },
 ];
 

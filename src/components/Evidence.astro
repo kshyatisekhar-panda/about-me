@@ -1,0 +1,64 @@
+---
+// One piece of proof per featured project: real numbers, a real command,
+// a real screenshot, the real request path or a real exchange.
+interface Props {
+  e: any;
+}
+
+const { e } = Astro.props;
+---
+
+<figure class:list={['evidence', `evidence-${e.kind}`]}>
+  {e.kind === 'table' && (
+    <div class="ev-scroll">
+      <table>
+        <thead>
+          <tr>{e.head.map((h: string) => <th scope="col">{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {e.rows.map((row: string[], i: number) => (
+            <tr class:list={{ 'is-best': i === e.highlight }}>
+              {row.map((cell, j) => (j === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  {e.kind === 'terminal' && (
+    <pre class="ev-term" aria-label="Terminal session"><code>{e.lines.map((line: { prompt: boolean; text: string }) => (
+      <span class={line.prompt ? 'ev-cmd' : 'ev-out'}><span class="ev-prompt" aria-hidden="true">{line.prompt ? '> ' : '  '}</span>{line.text + '\n'}</span>
+    ))}</code></pre>
+  )}
+
+  {e.kind === 'image' && (
+    <a class="ev-shot" href={e.href} target="_blank" rel="noopener">
+      <img src={e.src} alt={e.alt} loading="lazy" decoding="async" width="1440" height="810" />
+    </a>
+  )}
+
+  {e.kind === 'flow' && (
+    <ol class="ev-flow">
+      {e.steps.map((step: { name: string; detail: string }) => (
+        <li>
+          <strong>{step.name}</strong>
+          <span>{step.detail}</span>
+        </li>
+      ))}
+    </ol>
+  )}
+
+  {e.kind === 'chat' && (
+    <dl class="ev-chat">
+      {e.turns.map((turn: { who: string; text: string }) => (
+        <div>
+          <dt>{turn.who}</dt>
+          <dd>{turn.text}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+
+  <figcaption>{e.caption}</figcaption>
+</figure>

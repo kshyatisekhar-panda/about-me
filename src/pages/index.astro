@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Evidence from '../components/Evidence.astro';
 import {
   person,
   links,
@@ -86,6 +87,7 @@ const roles = experience.flatMap((employer) =>
                 <span class="featured-context">{project.context}</span>
               </div>
               <p class="featured-desc">{project.description}</p>
+              {project.evidence && <Evidence e={project.evidence} />}
               <div class="featured-foot">
                 <span class="project-stack">{project.tech.join(', ')}</span>
                 <span class="featured-links">
