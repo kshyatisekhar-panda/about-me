@@ -372,6 +372,79 @@ a:hover {
   margin-top: 24px;
 }
 
+/* Featured projects: the current work, given room */
+.featured > li {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.featured > li:first-child {
+  padding-top: 0;
+}
+
+.featured-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.featured h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.featured-context {
+  font-size: 0.9rem;
+  color: var(--red);
+}
+
+.featured-desc {
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+
+.featured-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.featured-foot .project-stack {
+  text-align: left;
+  white-space: normal;
+}
+
+.featured-links {
+  display: flex;
+  gap: 20px;
+  font-weight: 500;
+}
+
+.featured-links a {
+  text-decoration-color: var(--red);
+}
+
+.earlier > li {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 2px 32px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.95rem;
+}
+
+.earlier span {
+  color: var(--ink-3);
+}
+
 /* Skills */
 .skills > div {
   display: grid;
@@ -893,6 +966,7 @@ figcaption,
   }
 
   .rows > li,
+  .earlier > li,
   .posts a,
   .skills > div,
   .projects > li {

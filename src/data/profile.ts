@@ -3,14 +3,14 @@
 
 export const person = {
   name: 'Kshyatisekhar Panda',
-  role: 'Full Stack Developer',
+  role: 'AI Engineer',
   title: 'Senior Analyst, Software Development',
   employer: 'Gateway Digital Sweden AB',
   location: 'Stockholm, Sweden',
   email: 'kshyatisekhar.dev@gmail.com',
   careerStart: 2018,
   summary:
-    'Full stack developer with 8+ years of experience building web applications in TypeScript, React and Node.js, deployed on Google Cloud and AWS. Worked across India and Sweden, from trainee to senior analyst, on frontends, APIs and the infrastructure underneath them.',
+    'AI engineer with 8+ years of full stack experience in TypeScript, React and Node.js. Builds retrieval systems, MCP tools and governed LLM gateways, and ships them the way production web software is shipped: typed, tested and measured. Worked across India and Sweden, from trainee to senior analyst.',
 };
 
 export const links = {
@@ -109,14 +109,64 @@ export const education = {
 };
 
 export const skills = [
-  { group: 'Frontend', items: ['React', 'TypeScript', 'JavaScript', 'Next.js', 'HTML and CSS', 'Progressive Web Apps'] },
-  { group: 'Backend', items: ['Node.js', 'Express', 'REST and GraphQL', 'WebSockets', 'Java'] },
-  { group: 'Data', items: ['PostgreSQL', 'MongoDB', 'Oracle', 'SQL'] },
-  { group: 'Cloud and DevOps', items: ['Google Cloud', 'AWS', 'Kubernetes', 'Docker', 'Jenkins', 'Grafana', 'Turborepo'] },
-  { group: 'Tools', items: ['Git and GitHub', 'Swagger', 'Postman', 'Figma'] },
-  { group: 'Exploring', items: ['LLM integration', 'Next.js App Router', 'Sports analytics'] },
+  { group: 'AI', items: ['Claude API', 'Model Context Protocol', 'RAG and hybrid search', 'Embeddings and reranking', 'Retrieval evaluation', 'Kong AI Gateway', 'OpenRouter', 'Ollama'] },
+  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Java'] },
+  { group: 'Frontend', items: ['React', 'Next.js', 'Astro', 'Tailwind CSS', 'Progressive Web Apps'] },
+  { group: 'Backend', items: ['Node.js', 'Express', 'REST and GraphQL', 'WebSockets', 'Zod'] },
+  { group: 'Data', items: ['PostgreSQL', 'MongoDB', 'Oracle', 'numpy'] },
+  { group: 'Cloud and DevOps', items: ['Google Cloud', 'AWS', 'Kubernetes', 'Docker', 'Jenkins', 'Grafana', 'Vercel'] },
 ];
 
+// The current work, newest first. Shown in full on the homepage.
+export const featured = [
+  {
+    title: 'RAG from Scratch',
+    year: '2026',
+    context: 'Open source',
+    description:
+      'Retrieval augmented generation in about 750 lines of Python with no LangChain, no LlamaIndex and no vector database. BM25 and dense embeddings are fused with reciprocal rank fusion, and every step is measured: hybrid retrieval finds the right page in the top 10 for 37 of 38 eval questions.',
+    tech: ['Python', 'numpy', 'sentence-transformers', 'Claude'],
+    links: [{ label: 'Source', url: 'https://github.com/kshyatisekhar-panda/rag-from-scratch' }],
+  },
+  {
+    title: 'Claude SEO Kit',
+    year: '2026',
+    context: 'Claude Code plugin, v2',
+    description:
+      'Point it at a website and it crawls, runs 75 checks across six areas, scores them and says what to fix first. It can then fix the issues in your code, keep them out with a CI check and produce a branded report.',
+    tech: ['Python', 'Claude Code', 'BeautifulSoup'],
+    links: [{ label: 'Source', url: 'https://github.com/kshyatisekhar-panda/claude-seo-kit' }],
+  },
+  {
+    title: 'Fikarutten',
+    year: '2026',
+    context: 'Live',
+    description:
+      'A bilingual Swedish and English guide to cafes in Stockholm, Göteborg and Malmö, built for search. It is strict about truth: addresses and opening hours are never guessed, no ratings are invented, and structured data only describes what has been verified.',
+    tech: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind'],
+    links: [{ label: 'Visit', url: 'https://cafe-navigator-sverige.vercel.app' }],
+  },
+  {
+    title: 'AI Governance Gateway',
+    year: '2026',
+    context: 'Atlas Copco hackathon, with Kong',
+    description:
+      'A firewall for AI. Every LLM request passes through Kong and a TypeScript governance layer that masks personal data, blocks prompt injection, enforces team budgets, routes models and keeps an audit trail for compliance. Built with a small team.',
+    tech: ['Kong', 'TypeScript', 'Express', 'Docker'],
+    links: [{ label: 'Source', url: 'https://github.com/kshyatisekhar-panda/ai-governance-kong' }],
+  },
+  {
+    title: 'Component Sourcing Compass',
+    year: '2026',
+    context: 'Atlas Copco hackathon, with Cline',
+    description:
+      'MCP tools that let an LLM answer manufacturing questions in plain language, starting with what is in a product and what it costs. Supplier price history and compliance checks are the next layers. Built with a small team on schema validated bill of materials data.',
+    tech: ['TypeScript', 'MCP SDK', 'Zod', 'OpenRouter'],
+    links: [{ label: 'Source', url: 'https://github.com/kshyatisekhar-panda/component-sourcing-compass' }],
+  },
+];
+
+// Older side projects, one line each.
 export const projects = [
   {
     kind: 'AI',
