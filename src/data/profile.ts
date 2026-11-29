@@ -315,10 +315,24 @@ export const breakPhoto = {
   caption: 'Trollstigen, Norway',
 };
 
+// The photographs grid on /hobbies, one per country where possible. No faces.
 export const photos = [
-  { src: '/photos/abisko-aurora-1000.jpg', alt: 'Tall green aurora curtains over clouds at night', location: 'Abisko, Sweden', tall: true },
-  { src: '/photos/winter-campfire-1400.jpg', alt: 'A group in hi-vis vests around a campfire on snow beside a frozen lake', location: 'Winter camp, Sweden', tall: false },
-  { src: '/photos/stockholm-dusk-1400.jpg', alt: 'Orange and violet dusk sky over the Stockholm treeline', location: 'Dusk, Stockholm', tall: false },];
+  { src: '/photos/trolltunga-900.jpg', alt: 'The Ringedalsvatnet fjord far below the cliffs at Trolltunga, under low cloud', location: 'Trolltunga, Norway' },
+  { src: '/photos/bled-900.jpg', alt: 'The island church on Lake Bled across calm turquoise water', location: 'Lake Bled, Slovenia' },
+  { src: '/photos/prague-1200.jpg', alt: 'Prague Castle and the bridge towers against an orange evening sky', location: 'Prague, Czech Republic' },
+  { src: '/photos/budapest-900.jpg', alt: 'The Chain Bridge lit up at night over the Danube', location: 'Budapest, Hungary' },
+  { src: '/photos/seville-1200.jpg', alt: 'The canal and curved arcades of Plaza de España under a clear blue sky', location: 'Seville, Spain' },
+  { src: '/photos/bruges-900.jpg', alt: 'A quiet cobbled street of brick houses leading to a church tower', location: 'Bruges, Belgium' },
+  { src: '/photos/uttarakhand-900.jpg', alt: 'A waterfall pouring over mossy rock into a pool', location: 'Uttarakhand, India' },
+  { src: '/photos/abisko-aurora-1000.jpg', alt: 'Tall green aurora curtains over clouds at night', location: 'Abisko, Sweden' },
+  { src: '/photos/stockholm-dusk-1400.jpg', alt: 'Orange and violet dusk sky over the Stockholm treeline', location: 'Dusk, Stockholm' },
+];
+
+export const closingPhoto = {
+  src: '/photos/uae-desert-2000.jpg',
+  alt: 'Sun breaking through clouds over endless dunes, a single car parked on the sand',
+  location: 'The desert, UAE',
+};
 
 // Cricket. The numbers live on the CricClubs player page.
 export const cricket = {

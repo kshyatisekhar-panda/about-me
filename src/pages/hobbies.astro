@@ -1,11 +1,12 @@
 ---
 // Life outside work: cricket, photographs and travel. Kept off the main page on purpose.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { heroPhoto, breakPhoto, photos, links, cricket, travel } from '../data/profile';
+import { heroPhoto, breakPhoto, photos, closingPhoto, links, cricket, travel } from '../data/profile';
 
 const grid = [
   { src: breakPhoto.src, alt: breakPhoto.alt, location: breakPhoto.caption, wide: true },
   ...photos.map((p) => ({ src: p.src, alt: p.alt, location: p.location, wide: false })),
+  { ...closingPhoto, wide: true },
 ];
 
 const placeCount = travel.reduce((n, c) => n + c.places.length, 0);
@@ -51,7 +52,7 @@ const placeCount = travel.reduce((n, c) => n + c.places.length, 0);
     <section class="block" id="photographs" aria-labelledby="photos-title">
       <div>
         <h2 class="block-label" id="photos-title">Photography and travel</h2>
-        <p class="block-note">Mostly the north, mostly at night.</p>
+        <p class="block-note">One picture from each trip, no posing.</p>
       </div>
       <div>
         <div class="prose-short">
