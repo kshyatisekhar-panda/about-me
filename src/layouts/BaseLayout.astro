@@ -9,7 +9,6 @@ interface Props {
   description?: string;
   current?: string;
   type?: 'website' | 'article';
-  overlayHeader?: boolean;
   image?: string;
 }
 
@@ -18,7 +17,6 @@ const {
   description = `${person.role} in ${person.location}. ${person.summary}`,
   current,
   type = 'website',
-  overlayHeader = false,
   image = '/og.png',
 } = Astro.props;
 
@@ -72,7 +70,7 @@ const personLd = {
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header current={current} overlay={overlayHeader} />
+    <Header current={current} />
     <main id="main">
       <slot />
     </main>

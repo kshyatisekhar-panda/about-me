@@ -1,54 +1,51 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Evidence from '../components/Evidence.astro';
 import YearLog from '../components/YearLog.astro';
-import {
-  person,
-  links,
-  experience,
-  earlyExperience,
-  education,
-  skills,
-  projects,
-  featured,
-  openSource,
-} from '../data/profile';
+import { person, links, projects, featured, openSource, yearLog, slugify } from '../data/profile';
 
 const years = new Date().getFullYear() - person.careerStart;
 
 const posts = (await getCollection('blog'))
   .filter((post) => !post.data.draft)
   .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
-  .slice(0, 3);
+  .slice(0, 4);
 
 const formatDate = (date: string) =>
-  new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-// One flat list of roles, newest first, each carrying its employer.
-const roles = experience.flatMap((employer) =>
-  employer.roles.map((role) => ({ ...role, company: employer.company, location: employer.location }))
-);
+// "Latest": whatever shipped most recently, straight from the timeline data.
+const releases = yearLog.rows.filter((r) => !r.href && !r.ongoing);
+const lastDay = releases.map((r) => r.end).sort().at(-1)!;
+const latest = releases.filter((r) => r.end === lastDay);
+const latestDate = new Date(lastDay).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 ---
 
 <BaseLayout>
   <div class="wrap">
     <section class="masthead" aria-labelledby="name">
-      <p class="masthead-kicker">{person.role}, {person.location}</p>
       <h1 id="name">{person.name}</h1>
       <p class="masthead-lede">
-        I build RAG systems, MCP tools and governed LLM gateways, on {years} years of full stack
-        TypeScript. By day I'm a Senior Analyst in Software Development at Gateway Digital Sweden.
+        AI engineer in Stockholm. I build retrieval systems, MCP tools and governed LLM gateways, with
+        {years} years of full stack TypeScript behind them.
       </p>
-      <div class="intro-links">
-        <a href="/resume">Read my résumé</a>
-        <a href={`mailto:${person.email}`}>{person.email}</a>
-        <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-        <a href={links.github} target="_blank" rel="noopener">GitHub</a>
-        <button type="button" class="link-btn" data-open-search>Search this site <kbd>/</kbd></button>
-      </div>
+      <dl class="now">
+        <div>
+          <dt>Currently</dt>
+          <dd>Senior Analyst, Software Development at Gateway Digital Sweden</dd>
+        </div>
+        <div>
+          <dt>Latest</dt>
+          <dd>
+            {latest.map((r, i) => (
+              <>
+                {i > 0 && ' and '}
+                <a href={`/work/${r.id}`}>{r.label}</a> {r.detail}
+              </>
+            ))}, released {latestDate}
+          </dd>
+        </div>
+      </dl>
     </section>
 
     <YearLog />
@@ -56,144 +53,77 @@ const roles = experience.flatMap((employer) =>
     <section class="block" id="projects" aria-labelledby="projects-title">
       <div>
         <h2 class="block-label" id="projects-title">Projects</h2>
-        <p class="block-note">Each one with the evidence: numbers, commands, screenshots or the real output.</p>
+        <p class="block-note">Open any of them for the full story and the evidence.</p>
       </div>
       <div>
-        <ol class="featured">
+        <ol class="work-list">
           {featured.map((project) => (
-            <li id={slug(project.title)}>
-              <div class="featured-head">
-                <h3>{project.title}</h3>
-                <span class="featured-context">{project.context}</span>
-              </div>
-              <p class="featured-desc">{project.description}</p>
-              {project.evidence && <Evidence e={project.evidence} />}
-              <div class="featured-foot">
-                <span class="project-stack">{project.tech.join(', ')}</span>
-                <span class="featured-links">
-                  {project.links.map((link) => (
-                    <a href={link.url} target="_blank" rel="noopener">{link.label}</a>
-                  ))}
+            <li>
+              <a href={`/work/${slugify(project.title)}`}>
+                <span class="work-name">
+                  <strong>{project.title}</strong>
+                  <span>{project.context}</span>
                 </span>
-              </div>
+                <span class="work-line">{project.resumeLine}</span>
+                <span class="work-arrow" aria-hidden="true">→</span>
+              </a>
             </li>
           ))}
         </ol>
 
-        <h3 class="rows-sub">Open source</h3>
-        <ul class="earlier">
-          {openSource.map((item) => (
-            <li id={slug(item.title)}>
-              <a href={item.url} target="_blank" rel="noopener">{item.title}</a>
-              <span>{item.description} <em class="status">{item.status}.</em></span>
-            </li>
-          ))}
-        </ul>
-
-        <h3 class="rows-sub">Earlier</h3>
-        <ul class="earlier">
-          {projects.map((project) => (
-            <li>
-              <a href={project.url} target="_blank" rel="noopener">{project.title}</a>
-              <span>{project.description.split(/[.:]/)[0]}</span>
-            </li>
-          ))}
-        </ul>
-        <p class="more"><a href={`${links.github}?tab=repositories`} target="_blank" rel="noopener">Everything else is on GitHub</a></p>
+        <p class="aside-line">
+          <span>Open source</span>
+          <span>
+            {openSource.map((item) => (
+              <>
+                <a href={item.url} target="_blank" rel="noopener">{item.title}</a>: strict UTF-8 decoding in
+                <code>response.json()</code>, {item.status.toLowerCase()}.
+              </>
+            ))}
+          </span>
+        </p>
+        <p class="aside-line">
+          <span>Earlier</span>
+          <span>
+            {projects.map((project, i) => <>{i > 0 && ', '}<a href={project.url} target="_blank" rel="noopener">{project.title}</a></>)}.
+          </span>
+        </p>
       </div>
-    </section>
-
-    <section class="block" id="work" aria-labelledby="work-title">
-      <div>
-        <h2 class="block-label" id="work-title">Work</h2>
-        <p class="block-note">{years}+ years, two countries, one company group.</p>
-      </div>
-      <div>
-        <ol class="rows">
-          {roles.map((role) => (
-            <li>
-              <span class="row-when">{role.period}</span>
-              <span>
-                <span class="row-what">{role.title}</span><br />
-                <span class="row-where">{role.company}, {role.location.split(',')[0]}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-
-        <h3 class="rows-sub">Before that</h3>
-        <ul class="rows">
-          {earlyExperience.map((item) => (
-            <li>
-              <span class="row-when">{item.period}</span>
-              <span>
-                <span class="row-what">{item.title}</span>, <span class="row-where">{item.company}</span>
-                <p class="row-detail">{item.description}</p>
-              </span>
-            </li>
-          ))}
-          <li>
-            <span class="row-when">{education.period}</span>
-            <span>
-              <span class="row-what">{education.degree}</span><br />
-              <span class="row-where">{education.school}</span>
-            </span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="block" id="skills" aria-labelledby="skills-title">
-      <div>
-        <h2 class="block-label" id="skills-title">Tools</h2>
-      </div>
-      <dl class="skills">
-        {skills.map((row) => (
-          <div>
-            <dt>{row.group}</dt>
-            <dd>{row.items.join(', ')}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
 
     <section class="block" id="writing" aria-labelledby="writing-title">
       <div>
         <h2 class="block-label" id="writing-title">Writing</h2>
-        <p class="block-note">Also published on <a href={links.devto} target="_blank" rel="noopener">dev.to</a>.</p>
+        <p class="block-note">Also on <a href={links.devto} target="_blank" rel="noopener">dev.to</a>.</p>
       </div>
       <div>
-        <ul class="posts">
+        <ul class="posts posts-compact">
           {posts.map((post) => (
             <li>
               <a href={`/blog/${post.id}`}>
                 <span class="row-when">{formatDate(post.data.date)}</span>
-                <span>
-                  <span class="post-title">{post.data.title}</span>
-                  <span class="post-desc">{post.data.description}</span>
-                </span>
+                <span class="post-title">{post.data.title}</span>
               </a>
             </li>
           ))}
         </ul>
-        <p class="more"><a href="/blog">All writing</a></p>
       </div>
     </section>
 
-    <section class="block" id="outside" aria-labelledby="outside-title">
+    <section class="block" id="background" aria-labelledby="background-title">
       <div>
-        <h2 class="block-label" id="outside-title">Outside work</h2>
+        <h2 class="block-label" id="background-title">Background</h2>
       </div>
-      <div class="outside-text">
+      <div class="prose-short">
         <p>
-          I play cricket as an all rounder in the <strong>Swedish Cricket Federation</strong>: 18 matches,
-          67 runs and 20 wickets so far. The <a href={links.cricket} target="_blank" rel="noopener">numbers are here</a>,
-          and the highlights are on <a href={links.instagram} target="_blank" rel="noopener">Instagram</a>.
+          {years} years in software, all within Gateway Group: trainee in Ahmedabad in 2018, then software
+          engineer, analyst, and since 2024 Senior Analyst in Stockholm. B.Tech in Computer Science.
+          The full history is in my <a href="/resume">résumé</a>.
         </p>
         <p>
-          I also photograph the north, from the aurora over Kiruna to the Trollstigen road in Norway. A few
-          favourites are on the <a href="/photos">photographs page</a>, and the trips are on
-          <a href={links.youtube} target="_blank" rel="noopener">YouTube</a>.
+          Outside work I play cricket in the Swedish Cricket Federation
+          (<a href={links.cricket} target="_blank" rel="noopener">18 matches, 20 wickets</a>) and photograph
+          the north. A few <a href="/photos">photographs</a> are here.
         </p>
       </div>
     </section>
@@ -202,13 +132,31 @@ const roles = experience.flatMap((employer) =>
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <h2 id="contact-title">Say hello.</h2>
-      <a class="contact-mail" href={`mailto:${person.email}`}>{person.email}</a>
+      <div class="contact-row">
+        <a class="contact-mail" href={`mailto:${person.email}`}>{person.email}</a>
+        <button type="button" class="copy-btn" data-copy={person.email} aria-live="polite">Copy</button>
+      </div>
       <div class="contact-links">
         <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
         <a href={links.github} target="_blank" rel="noopener">GitHub</a>
         <a href={links.devto} target="_blank" rel="noopener">dev.to</a>
         <a href={links.youtube} target="_blank" rel="noopener">YouTube</a>
+        <a href="/resume">Résumé</a>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        btn.textContent = 'Copied';
+      } catch {
+        btn.textContent = 'Press Ctrl+C';
+      }
+      setTimeout(() => (btn.textContent = 'Copy'), 1800);
+    })
+  );
+</script>

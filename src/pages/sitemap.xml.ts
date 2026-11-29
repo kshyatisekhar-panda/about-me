@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { featured, slugify } from '../data/profile';
 
 export const GET: APIRoute = async ({ site }) => {
   const base = site ?? new URL('https://kshyatisekhar-panda.vercel.app');
@@ -10,6 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
     { path: '/resume', lastmod: undefined },
     { path: '/blog', lastmod: undefined },
     { path: '/photos', lastmod: undefined },
+    ...featured.map((p) => ({ path: `/work/${slugify(p.title)}`, lastmod: undefined as string | undefined })),
     ...posts.map((post) => ({ path: `/blog/${post.id}`, lastmod: post.data.date })),
   ];
 

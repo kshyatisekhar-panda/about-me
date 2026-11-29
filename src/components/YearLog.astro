@@ -70,7 +70,7 @@ const fmt = (iso: string) =>
         <li>
           <a
             class:list={['yl-row', { 'is-ongoing': bar.ongoing }]}
-            href={bar.href ?? `#${bar.id}`}
+            href={bar.href ?? `/work/${bar.id}`}
             target={bar.href ? '_blank' : undefined}
             rel={bar.href ? 'noopener' : undefined}
             aria-label={`${bar.label}, ${bar.detail}, ${bar.start === bar.end ? fmt(bar.start) : `${fmt(bar.start)} to ${fmt(bar.end)}`}`}

@@ -2,7 +2,7 @@
 // The browser ranks these with BM25 (see components/Search.astro).
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { featured, projects, openSource, experience, earlyExperience, education, skills, links, person } from '../data/profile';
+import { slugify, featured, projects, openSource, experience, earlyExperience, education, skills, links, person } from '../data/profile';
 
 interface Doc {
   section: string;
@@ -28,7 +28,7 @@ export const GET: APIRoute = async () => {
       section: 'Projects',
       title: p.title,
       text: `${p.context}. ${p.description} Built with ${p.tech.join(', ')}.`,
-      url: '/#projects',
+      url: `/work/${slugify(p.title)}`,
     });
   }
 
@@ -53,24 +53,24 @@ export const GET: APIRoute = async () => {
         section: 'Work',
         title: `${role.title}, ${employer.company}`,
         text: `${role.period}. ${employer.location}. ${role.skills.join(', ')}.`,
-        url: '/#work',
+        url: '/resume',
       });
     }
   }
 
   for (const item of earlyExperience) {
-    docs.push({ section: 'Work', title: `${item.title}, ${item.company}`, text: `${item.period}. ${item.description}`, url: '/#work' });
+    docs.push({ section: 'Work', title: `${item.title}, ${item.company}`, text: `${item.period}. ${item.description}`, url: '/resume' });
   }
 
   docs.push({
     section: 'Education',
     title: education.degree,
     text: `${education.school}, ${education.location}. ${education.period}.`,
-    url: '/#work',
+    url: '/resume',
   });
 
   for (const row of skills) {
-    docs.push({ section: 'Tools', title: row.group, text: row.items.join(', '), url: '/#skills' });
+    docs.push({ section: 'Tools', title: row.group, text: row.items.join(', '), url: '/resume' });
   }
 
   const posts = (await getCollection('blog')).filter((post) => !post.data.draft);
@@ -88,13 +88,13 @@ export const GET: APIRoute = async () => {
       section: 'Outside work',
       title: 'Cricket',
       text: 'All rounder in the Swedish Cricket Federation: 18 matches, 67 runs and 20 wickets. Highlights on Instagram.',
-      url: '/#outside',
+      url: '/#background',
     },
     {
       section: 'Outside work',
       title: 'Photography and travel',
       text: 'Northern lights in Kiruna and Abisko, Trollstigen in Norway, winter camps and Stockholm at dusk. Travel videos on YouTube.',
-      url: '/#outside',
+      url: '/#background',
     },
     {
       section: 'Contact',

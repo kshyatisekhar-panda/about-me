@@ -3,21 +3,19 @@ import { person } from '../data/profile';
 
 interface Props {
   current?: string;
-  overlay?: boolean;
 }
 
-const { current, overlay = false } = Astro.props;
+const { current } = Astro.props;
 
 const items = [
   { label: 'Projects', href: '/#projects', key: 'projects', hideSmall: true },
-  { label: 'Work', href: '/#work', key: 'work', hideSmall: true },
   { label: 'Writing', href: '/blog', key: 'blog', hideSmall: false },
   { label: 'Résumé', href: '/resume', key: 'resume', hideSmall: false },
   { label: 'Contact', href: '/#contact', key: 'contact', hideSmall: true },
 ];
 ---
 
-<header class:list={['site-header', { 'on-photo': overlay }]}>
+<header class="site-header">
   <div class="wrap">
     <a href="/" class="site-name">{person.name}</a>
     <nav class="site-nav" aria-label="Main">

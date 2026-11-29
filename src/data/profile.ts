@@ -319,3 +319,6 @@ export const photos = [
   { src: '/photos/abisko-aurora-1000.jpg', alt: 'Tall green aurora curtains over clouds at night', location: 'Abisko, Sweden', tall: true },
   { src: '/photos/winter-campfire-1400.jpg', alt: 'A group in hi-vis vests around a campfire on snow beside a frozen lake', location: 'Winter camp, Sweden', tall: false },
   { src: '/photos/stockholm-dusk-1400.jpg', alt: 'Orange and violet dusk sky over the Stockholm treeline', location: 'Dusk, Stockholm', tall: false },];
+
+// URL slug for a project title: "RAG from Scratch" -> "rag-from-scratch".
+export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
