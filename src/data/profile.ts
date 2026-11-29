@@ -200,7 +200,7 @@ export const featured = [
     year: '2026',
     context: 'Atlas Copco hackathon, with Cline',
     description:
-      'MCP tools that let an LLM answer manufacturing questions in plain language, starting with what is in a product and what it costs. Supplier price history and compliance checks are the next layers. Built with a small team on schema validated bill of materials data.',
+      'MCP tools that let an LLM answer manufacturing questions in plain language: what is in a product, what it costs, and whether any part appears on the EU REACH list of substances of very high concern. Built with a small team on schema validated bill of materials data.',
     tech: ['TypeScript', 'MCP SDK', 'Zod', 'OpenRouter'],
     links: [{ label: 'Source', url: 'https://github.com/kshyatisekhar-panda/component-sourcing-compass' }],
     evidence: {
@@ -214,6 +214,38 @@ export const featured = [
         },
       ],
     },
+  },
+];
+
+// "2026, so far": active dates come from my own commits in each repo's git history.
+// Re-check with: git log --author=kshyatisekhar --format=%ad --date=short
+export const yearLog = {
+  year: 2026,
+  job: { label: 'Gateway Digital Sweden', detail: 'Senior Analyst, full time', start: '2026-01-01' },
+  rows: [
+    {
+      id: 'node-fetch',
+      label: 'node-fetch',
+      detail: 'Open pull request',
+      start: '2026-03-13',
+      end: '2026-03-13',
+      href: 'https://github.com/node-fetch/node-fetch/pull/1879',
+    },
+    { id: 'ai-governance-gateway', label: 'AI Governance Gateway', detail: 'v0.7.0', start: '2026-04-22', end: '2026-05-14' },
+    { id: 'component-sourcing-compass', label: 'Component Sourcing Compass', detail: 'v0.7.0', start: '2026-05-01', end: '2026-05-11' },
+    { id: 'fikarutten', label: 'Fikarutten', detail: 'v1.6.0, live', start: '2026-08-16', end: '2026-11-23', ongoing: true },
+    { id: 'claude-seo-kit', label: 'Claude SEO Kit', detail: 'v2.0.0', start: '2026-11-16', end: '2026-11-16' },
+    { id: 'rag-from-scratch', label: 'RAG from Scratch', detail: 'v0.1.0', start: '2026-11-16', end: '2026-11-16' },
+  ],
+};
+
+export const openSource = [
+  {
+    title: 'node-fetch',
+    description:
+      'Fix for issue #1853: response.json() silently replaced invalid UTF-8 bytes and parsed corrupted JSON. The fix makes decoding strict so bad input throws instead.',
+    status: 'Pull request open',
+    url: 'https://github.com/node-fetch/node-fetch/pull/1879',
   },
 ];
 

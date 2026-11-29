@@ -2,7 +2,7 @@
 // The browser ranks these with BM25 (see components/Search.astro).
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { featured, projects, experience, earlyExperience, education, skills, links, person } from '../data/profile';
+import { featured, projects, openSource, experience, earlyExperience, education, skills, links, person } from '../data/profile';
 
 interface Doc {
   section: string;
@@ -31,6 +31,17 @@ export const GET: APIRoute = async () => {
       url: '/#projects',
     });
   }
+
+  for (const o of openSource) {
+    docs.push({ section: 'Open source', title: o.title, text: `${o.description} ${o.status}.`, url: o.url });
+  }
+
+  docs.push({
+    section: 'Photographs',
+    title: 'Photographs',
+    text: 'Northern lights over Kiruna and Abisko, the Trollstigen road in Norway, winter camps and Stockholm at dusk.',
+    url: '/photos',
+  });
 
   for (const p of projects) {
     docs.push({ section: 'Earlier projects', title: p.title, text: `${p.description} ${p.tech.join(', ')}.`, url: p.url });

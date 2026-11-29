@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Evidence from '../components/Evidence.astro';
+import YearLog from '../components/YearLog.astro';
 import {
   person,
   links,
@@ -11,9 +12,7 @@ import {
   skills,
   projects,
   featured,
-  heroPhoto,
-  breakPhoto,
-  photos,
+  openSource,
 } from '../data/profile';
 
 const years = new Date().getFullYear() - person.careerStart;
@@ -26,44 +25,22 @@ const posts = (await getCollection('blog'))
 const formatDate = (date: string) =>
   new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 // One flat list of roles, newest first, each carrying its employer.
 const roles = experience.flatMap((employer) =>
   employer.roles.map((role) => ({ ...role, company: employer.company, location: employer.location }))
 );
 ---
 
-<BaseLayout overlayHeader>
-  <Fragment slot="head">
-    <link rel="preload" as="image" href={heroPhoto.src} imagesrcset={`${heroPhoto.srcSmall} 1200w, ${heroPhoto.src} 2400w`} imagesizes="100vw" />
-  </Fragment>
-
-  <section class="hero" aria-labelledby="name">
-    <img
-      src={heroPhoto.src}
-      srcset={`${heroPhoto.srcSmall} 1200w, ${heroPhoto.src} 2400w`}
-      sizes="100vw"
-      alt={heroPhoto.alt}
-      fetchpriority="high"
-    />
-    <div class="wrap hero-text">
-      <h1 id="name">{person.name}</h1>
-      <div class="hero-foot">
-        <p>AI engineer in Stockholm. I build RAG systems, MCP tools and LLM gateways, on {years} years of full stack TypeScript.</p>
-        <span class="photo-credit">{heroPhoto.caption}. Photo by me.</span>
-      </div>
-    </div>
-  </section>
-
+<BaseLayout>
   <div class="wrap">
-    <section class="intro" aria-label="Introduction">
-      <p class="intro-text">
-        I spent {years} years building web applications, first in Ahmedabad and since 2022 in Stockholm,
-        where I'm a Senior Analyst in Software Development at Gateway Digital Sweden.
-      </p>
-      <p class="intro-text">
-        Now I build the AI side as well: retrieval that is measured rather than assumed, tools that let
-        models work with real data, and gateways that keep that safe and affordable. Away from the screen
-        I play cricket and chase the northern lights.
+    <section class="masthead" aria-labelledby="name">
+      <p class="masthead-kicker">{person.role}, {person.location}</p>
+      <h1 id="name">{person.name}</h1>
+      <p class="masthead-lede">
+        I build RAG systems, MCP tools and governed LLM gateways, on {years} years of full stack
+        TypeScript. By day I'm a Senior Analyst in Software Development at Gateway Digital Sweden.
       </p>
       <div class="intro-links">
         <a href="/resume">Read my résumé</a>
@@ -74,15 +51,17 @@ const roles = experience.flatMap((employer) =>
       </div>
     </section>
 
+    <YearLog />
+
     <section class="block" id="projects" aria-labelledby="projects-title">
       <div>
         <h2 class="block-label" id="projects-title">Projects</h2>
-        <p class="block-note">What I've built this year, mostly in the open.</p>
+        <p class="block-note">Each one with the evidence: numbers, commands, screenshots or the real output.</p>
       </div>
       <div>
         <ol class="featured">
           {featured.map((project) => (
-            <li>
+            <li id={slug(project.title)}>
               <div class="featured-head">
                 <h3>{project.title}</h3>
                 <span class="featured-context">{project.context}</span>
@@ -100,6 +79,16 @@ const roles = experience.flatMap((employer) =>
             </li>
           ))}
         </ol>
+
+        <h3 class="rows-sub">Open source</h3>
+        <ul class="earlier">
+          {openSource.map((item) => (
+            <li id={slug(item.title)}>
+              <a href={item.url} target="_blank" rel="noopener">{item.title}</a>
+              <span>{item.description} <em class="status">{item.status}.</em></span>
+            </li>
+          ))}
+        </ul>
 
         <h3 class="rows-sub">Earlier</h3>
         <ul class="earlier">
@@ -167,21 +156,7 @@ const roles = experience.flatMap((employer) =>
         ))}
       </dl>
     </section>
-  </div>
 
-  <figure class="bleed">
-    <img
-      src={breakPhoto.srcSmall}
-      srcset={`${breakPhoto.srcSmall} 1200w, ${breakPhoto.src} 2400w`}
-      sizes="100vw"
-      alt={breakPhoto.alt}
-      loading="lazy"
-      decoding="async"
-    />
-    <figcaption>{breakPhoto.caption}</figcaption>
-  </figure>
-
-  <div class="wrap">
     <section class="block" id="writing" aria-labelledby="writing-title">
       <div>
         <h2 class="block-label" id="writing-title">Writing</h2>
@@ -209,26 +184,17 @@ const roles = experience.flatMap((employer) =>
       <div>
         <h2 class="block-label" id="outside-title">Outside work</h2>
       </div>
-      <div>
-        <div class="outside-text">
-          <p>
-            I play cricket as an all rounder in the <strong>Swedish Cricket Federation</strong>: 18 matches,
-            67 runs and 20 wickets so far. The <a href={links.cricket} target="_blank" rel="noopener">numbers are here</a>,
-            and the highlights are on <a href={links.instagram} target="_blank" rel="noopener">Instagram</a>.
-          </p>
-          <p>
-            The rest of the time I'm somewhere north with a camera. Every photo on this site is mine, and I
-            post the trips on <a href={links.youtube} target="_blank" rel="noopener">YouTube</a>.
-          </p>
-        </div>
-        <div class="journal">
-          {photos.map((photo) => (
-            <figure>
-              <div><img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" /></div>
-              <figcaption>{photo.location}</figcaption>
-            </figure>
-          ))}
-        </div>
+      <div class="outside-text">
+        <p>
+          I play cricket as an all rounder in the <strong>Swedish Cricket Federation</strong>: 18 matches,
+          67 runs and 20 wickets so far. The <a href={links.cricket} target="_blank" rel="noopener">numbers are here</a>,
+          and the highlights are on <a href={links.instagram} target="_blank" rel="noopener">Instagram</a>.
+        </p>
+        <p>
+          I also photograph the north, from the aurora over Kiruna to the Trollstigen road in Norway. A few
+          favourites are on the <a href="/photos">photographs page</a>, and the trips are on
+          <a href={links.youtube} target="_blank" rel="noopener">YouTube</a>.
+        </p>
       </div>
     </section>
   </div>
