@@ -10,7 +10,7 @@ export const person = {
   email: 'kshyatisekhar.dev@gmail.com',
   careerStart: 2018,
   summary:
-    'AI engineer with 8+ years of full stack experience in TypeScript, React and Node.js. Builds agent driven web development with Claude at work: web development agents, Claude skills and an orchestrator that coordinates them. On the side builds retrieval systems, MCP tools and governed LLM gateways, typed, tested and measured. Worked across India and Sweden, from trainee to senior analyst.',
+    'AI engineer with 8+ years of full stack experience in TypeScript, React and Node.js. Builds agent driven web development at work with Claude Code, Codex and GitHub Copilot: web development agents, reusable skills and an orchestrator that coordinates them. On the side builds retrieval systems, MCP tools and governed LLM gateways, typed, tested and measured. Worked across India and Sweden, from trainee to senior analyst.',
 };
 
 export const links = {
@@ -47,8 +47,8 @@ export const experience: Employer[] = [
       {
         title: 'Senior Analyst, Software Development',
         period: 'Sep 2024 to present',
-        summary: 'Builds agent driven web development with Claude: agents that build and change web applications, Claude skills that encode how projects are built, and an orchestrator that coordinates them.',
-        skills: ['Claude', 'AI agents', 'Claude skills', 'Agent orchestration', 'TypeScript', 'React', 'Node.js', 'Kubernetes'],
+        summary: 'Builds agent driven web development with Claude Code, Codex and GitHub Copilot: agents that build and change web applications, skills that encode how projects are built, and an orchestrator that coordinates them.',
+        skills: ['AI agents', 'Claude Code', 'Codex', 'GitHub Copilot', 'Agent orchestration', 'TypeScript', 'React', 'Node.js'],
       },
       {
         title: 'Analyst, Software Development',
@@ -111,7 +111,7 @@ export const education = {
 };
 
 export const skills = [
-  { group: 'AI', items: ['Claude API', 'Model Context Protocol', 'RAG and hybrid search', 'Embeddings and reranking', 'Retrieval evaluation', 'Kong AI Gateway', 'OpenRouter', 'Ollama'] },
+  { group: 'AI', items: ['AI agents and orchestration', 'Claude Code', 'Codex', 'GitHub Copilot', 'Claude API', 'Model Context Protocol', 'RAG and hybrid search', 'Embeddings and reranking', 'Retrieval evaluation', 'Kong AI Gateway', 'OpenRouter', 'Ollama'] },
   { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Java'] },
   { group: 'Frontend', items: ['React', 'Next.js', 'Astro', 'Tailwind CSS', 'Progressive Web Apps'] },
   { group: 'Backend', items: ['Node.js', 'Express', 'REST and GraphQL', 'WebSockets', 'Zod'] },
