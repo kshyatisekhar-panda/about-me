@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { person, links, experience, earlyExperience, education, skills, featured, openSource } from '../data/profile';
+import { person, links, experience, earlyExperience, education, skills, featured, openSource, languages } from '../data/profile';
 
 const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
@@ -96,6 +96,11 @@ const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
         </div>
         <p class="resume-dim">{education.school}, {education.location}</p>
       </div>
+    </section>
+
+    <section class="resume-section">
+      <h2>Languages</h2>
+      <p>{languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(", ")}.</p>
     </section>
 
     <section class="resume-section">

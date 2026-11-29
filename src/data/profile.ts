@@ -15,7 +15,7 @@ export const person = {
 
 export const links = {
   github: 'https://github.com/kshyatisekhar-panda',
-  linkedin: 'https://www.linkedin.com/in/kshyatisekhar-panda-589973145/',
+  linkedin: 'https://www.linkedin.com/in/kshyatisekhar-panda/',
   devto: 'https://dev.to/kshyatisekhar_panda_a6076',
   youtube: 'https://youtube.com/@imhumanpanda_',
   instagram: 'https://www.instagram.com/sportsandme_/',
@@ -362,4 +362,13 @@ export const travel: { country: string; home?: boolean; places: string[] }[] = [
   { country: 'Latvia', places: ['Riga'] },
   { country: 'Denmark', places: [] },
   { country: 'Finland', places: [] },
+];
+
+// Spoken languages, as listed on LinkedIn.
+export const languages = [
+  { name: 'English', level: 'Full professional' },
+  { name: 'Hindi', level: 'Full professional' },
+  { name: 'Odia', level: 'Native' },
+  { name: 'Bengali', level: 'Native' },
+  { name: 'Gujarati', level: 'Elementary' },
 ];
