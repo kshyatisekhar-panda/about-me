@@ -2046,3 +2046,127 @@ a.yl-row:focus-visible .yl-label strong {
     color: #000;
   }
 }
+
+/* ========== Hobbies page ========== */
+.hob-hero {
+  position: relative;
+  height: clamp(420px, 72vh, 760px);
+  overflow: hidden;
+  background: #0b1210;
+  color: #f7f5f0;
+}
+
+.hob-hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hob-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5, 10, 9, 0.78), rgba(5, 10, 9, 0.1) 60%);
+}
+
+.hob-hero-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(32px, 6vw, 72px);
+  z-index: 1;
+}
+
+.hob-kicker {
+  font-weight: 500;
+  color: #a8e6c4;
+  margin-bottom: 12px;
+}
+
+.hob-hero h1 {
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  margin-bottom: 16px;
+}
+
+.hob-lede {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  max-width: 34ch;
+  color: rgba(247, 245, 240, 0.88);
+}
+
+.hob-credit {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 16px;
+  z-index: 1;
+  font-size: 0.8rem;
+  color: rgba(247, 245, 240, 0.7);
+}
+
+.hob-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+}
+
+.hob-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 16px 0 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hob-stats > div + div {
+  padding-left: 20px;
+  border-left: 1px solid var(--rule);
+}
+
+.hob-stats dd {
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #2c6a4b;
+}
+
+.hob-stats dt {
+  color: var(--ink-3);
+  margin-top: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hob-stats dd {
+    color: #84c7a3;
+  }
+}
+
+.hob-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 20px;
+  font-weight: 500;
+}
+
+.hob-links a {
+  text-decoration-color: var(--red);
+}
+
+.hob-back {
+  padding: 24px 0 96px;
+}
+
+@media (min-width: 861px) {
+  .hob-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hob-grid figure:not(.wide) img {
+    aspect-ratio: 3 / 4;
+  }
+}

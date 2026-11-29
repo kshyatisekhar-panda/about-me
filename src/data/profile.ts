@@ -320,5 +320,16 @@ export const photos = [
   { src: '/photos/winter-campfire-1400.jpg', alt: 'A group in hi-vis vests around a campfire on snow beside a frozen lake', location: 'Winter camp, Sweden', tall: false },
   { src: '/photos/stockholm-dusk-1400.jpg', alt: 'Orange and violet dusk sky over the Stockholm treeline', location: 'Dusk, Stockholm', tall: false },];
 
+// Cricket, from the CricClubs player page.
+export const cricket = {
+  league: 'Swedish Cricket Federation',
+  position: 'All rounder',
+  stats: [
+    { value: '18', label: 'matches' },
+    { value: '20', label: 'wickets' },
+    { value: '67', label: 'runs' },
+  ],
+};
+
 // URL slug for a project title: "RAG from Scratch" -> "rag-from-scratch".
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

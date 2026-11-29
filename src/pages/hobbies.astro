@@ -1,0 +1,88 @@
+---
+// Life outside work: cricket, photographs and travel. Kept off the main page on purpose.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { heroPhoto, breakPhoto, photos, links, cricket } from '../data/profile';
+
+const grid = [
+  { src: breakPhoto.src, alt: breakPhoto.alt, location: breakPhoto.caption, wide: true },
+  ...photos.map((p) => ({ src: p.src, alt: p.alt, location: p.location, wide: false })),
+];
+---
+
+<BaseLayout
+  title="Hobbies"
+  current="hobbies"
+  description="Outside work: cricket in the Swedish Cricket Federation, photographs of the northern lights and travel videos from Sweden and Norway."
+>
+  <section class="hob-hero">
+    <img
+      src={heroPhoto.src}
+      srcset={`${heroPhoto.srcSmall} 1200w, ${heroPhoto.src} 2400w`}
+      sizes="100vw"
+      alt={heroPhoto.alt}
+      fetchpriority="high"
+    />
+    <div class="hob-hero-text">
+      <div class="wrap">
+        <p class="hob-kicker">Hobbies</p>
+        <h1>Off the clock.</h1>
+        <p class="hob-lede">Cricket on weekends, and the north at night with a camera.</p>
+      </div>
+    </div>
+    <span class="hob-credit">{heroPhoto.caption}</span>
+  </section>
+
+  <div class="wrap">
+    <section class="block" id="cricket" aria-labelledby="cricket-title">
+      <div>
+        <h2 class="block-label" id="cricket-title">Cricket</h2>
+        <p class="block-note">{cricket.position}, {cricket.league}.</p>
+      </div>
+      <div>
+        <dl class="hob-stats">
+          {cricket.stats.map((s) => (
+            <div>
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="hob-links">
+          <a href={links.cricket} target="_blank" rel="noopener">Full scorecard on CricClubs</a>
+          <a href={links.instagram} target="_blank" rel="noopener">Highlights on Instagram</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="block" id="photographs" aria-labelledby="photos-title">
+      <div>
+        <h2 class="block-label" id="photos-title">Photographs</h2>
+        <p class="block-note">Mostly the north, mostly at night.</p>
+      </div>
+      <div class="photo-grid hob-grid">
+        {grid.map((photo) => (
+          <figure class:list={{ wide: photo.wide }}>
+            <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+            <figcaption>{photo.location}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="block" id="travel" aria-labelledby="travel-title">
+      <div>
+        <h2 class="block-label" id="travel-title">Travel</h2>
+      </div>
+      <div class="prose-short">
+        <p>
+          Trips through Sweden and Norway, from Kiruna and Abisko to Trollstigen, filmed and edited myself.
+        </p>
+        <p class="hob-links">
+          <a href={links.youtube} target="_blank" rel="noopener">Watch on YouTube</a>
+        </p>
+      </div>
+    </section>
+
+    <p class="hob-back"><a href="/">Back to the work</a></p>
+  </div>
+</BaseLayout>

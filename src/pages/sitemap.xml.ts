@@ -10,7 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
     { path: '/', lastmod: undefined as string | undefined },
     { path: '/resume', lastmod: undefined },
     { path: '/blog', lastmod: undefined },
-    { path: '/photos', lastmod: undefined },
+    { path: '/hobbies', lastmod: undefined },
     ...featured.map((p) => ({ path: `/work/${slugify(p.title)}`, lastmod: undefined as string | undefined })),
     ...posts.map((post) => ({ path: `/blog/${post.id}`, lastmod: post.data.date })),
   ];

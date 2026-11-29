@@ -40,7 +40,7 @@ export const GET: APIRoute = async () => {
     section: 'Photographs',
     title: 'Photographs',
     text: 'Northern lights over Kiruna and Abisko, the Trollstigen road in Norway, winter camps and Stockholm at dusk.',
-    url: '/photos',
+    url: '/hobbies#photographs',
   });
 
   for (const p of projects) {
@@ -88,13 +88,13 @@ export const GET: APIRoute = async () => {
       section: 'Outside work',
       title: 'Cricket',
       text: 'All rounder in the Swedish Cricket Federation: 18 matches, 67 runs and 20 wickets. Highlights on Instagram.',
-      url: '/#background',
+      url: '/hobbies',
     },
     {
       section: 'Outside work',
       title: 'Photography and travel',
       text: 'Northern lights in Kiruna and Abisko, Trollstigen in Norway, winter camps and Stockholm at dusk. Travel videos on YouTube.',
-      url: '/#background',
+      url: '/hobbies',
     },
     {
       section: 'Contact',
