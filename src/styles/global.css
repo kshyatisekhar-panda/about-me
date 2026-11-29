@@ -1865,3 +1865,184 @@ a.yl-row:focus-visible .yl-label strong {
     padding-bottom: 6px;
   }
 }
+
+/* ==========================================================
+   Colour. Each project keeps one Nordic colour everywhere it
+   appears: its timeline bar, its row, its page header.
+   --c is the accent for the current theme, --band is the deep
+   version that white text sits on in both themes.
+   ========================================================== */
+.hue-rag-from-scratch { --c: #1d4f91; --band: #1d4f91; }
+.hue-claude-seo-kit { --c: #2c6a4b; --band: #2c6a4b; }
+.hue-fikarutten { --c: #a0521a; --band: #8f4814; }
+.hue-ai-governance-gateway { --c: #8c2f5a; --band: #8c2f5a; }
+.hue-component-sourcing-compass { --c: #0e6a73; --band: #0e6a73; }
+
+@media (prefers-color-scheme: dark) {
+  .hue-rag-from-scratch { --c: #8bb0ea; }
+  .hue-claude-seo-kit { --c: #84c7a3; }
+  .hue-fikarutten { --c: #e6a56e; }
+  .hue-ai-governance-gateway { --c: #e693b9; }
+  .hue-component-sourcing-compass { --c: #72c7ce; }
+}
+
+.masthead h1 .dot {
+  color: var(--red);
+}
+
+/* Timeline bars in their project colour */
+.yl-row[class*='hue-'] .yl-bar {
+  background: var(--c);
+}
+
+.yl-row[class*='hue-'].is-ongoing .yl-bar {
+  background: linear-gradient(to right, var(--c) 75%, color-mix(in srgb, var(--c) 35%, transparent));
+}
+
+.yl-row[class*='hue-']:hover .yl-bar {
+  height: 16px;
+}
+
+.yl-row[class*='hue-']:hover .yl-label strong {
+  color: var(--c);
+}
+
+/* Project rows: a colour block, and a tint on hover */
+.work-list li[class*='hue-'] a {
+  position: relative;
+  padding-left: 22px;
+}
+
+.work-list li[class*='hue-'] a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 24px;
+  width: 10px;
+  height: 10px;
+  background: var(--c);
+  transition: height 0.2s, top 0.2s;
+}
+
+.work-list li[class*='hue-'] .work-name span {
+  color: var(--c);
+}
+
+.work-list li[class*='hue-'] a:hover {
+  background: color-mix(in srgb, var(--c) 8%, transparent);
+}
+
+.work-list li[class*='hue-'] a:hover::before {
+  top: 0;
+  height: 100%;
+}
+
+.work-list li[class*='hue-'] a:hover .work-name strong,
+.work-list li[class*='hue-'] a:hover .work-arrow,
+.work-list li[class*='hue-'] a:focus-visible .work-arrow {
+  color: var(--c);
+}
+
+/* Project page: the header sits on a band of the project colour */
+.case {
+  padding-top: 0;
+}
+
+.case-band {
+  background: var(--band, var(--ink));
+  color: #f7f5f0;
+  padding: clamp(28px, 5vw, 56px) 0 clamp(44px, 7vw, 88px);
+  margin-bottom: 0;
+}
+
+.case-band a {
+  color: #f7f5f0;
+  text-decoration-color: rgba(247, 245, 240, 0.5);
+}
+
+.case-band a:hover {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+
+.case-band .masthead-kicker {
+  color: rgba(247, 245, 240, 0.8);
+}
+
+.case-band .case-head {
+  margin-bottom: 0;
+}
+
+.case-band ::selection {
+  background: #f7f5f0;
+  color: var(--band);
+}
+
+.case > .wrap > .case-facts {
+  border-top: none;
+}
+
+.case-facts dd a {
+  text-decoration-color: var(--c, var(--red));
+}
+
+.case .evidence-table tr.is-best th::before,
+.case .ev-flow li:nth-child(3) {
+  --red: var(--c);
+}
+
+.case-nav a[class*='hue-'] strong {
+  border-bottom: 3px solid var(--c);
+}
+
+.case-nav a[class*='hue-']:hover strong {
+  color: var(--c);
+}
+
+/* Contact: a Falu red band to close the page */
+.contact {
+  background: #9e2b1e;
+  color: #f7f5f0;
+  border-top: none;
+}
+
+.contact a {
+  color: #f7f5f0;
+  text-decoration-color: rgba(247, 245, 240, 0.5);
+}
+
+.contact a:hover {
+  color: #fff;
+  text-decoration-color: #fff;
+}
+
+.contact .contact-links {
+  color: rgba(247, 245, 240, 0.85);
+}
+
+.contact .copy-btn {
+  color: #f7f5f0;
+  border-color: rgba(247, 245, 240, 0.5);
+}
+
+.contact .copy-btn:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.contact ::selection {
+  background: #f7f5f0;
+  color: #9e2b1e;
+}
+
+.contact :focus-visible {
+  outline-color: #f7f5f0;
+}
+
+@media print {
+  .case-band,
+  .contact {
+    background: none;
+    color: #000;
+  }
+}

@@ -24,7 +24,7 @@ const latestDate = new Date(lastDay).toLocaleDateString('en-GB', { day: 'numeric
 <BaseLayout>
   <div class="wrap">
     <section class="masthead" aria-labelledby="name">
-      <h1 id="name">{person.name}</h1>
+      <h1 id="name">{person.name}<span class="dot">.</span></h1>
       <p class="masthead-lede">
         AI engineer in Stockholm. I build retrieval systems, MCP tools and governed LLM gateways, with
         {years} years of full stack TypeScript behind them.
@@ -58,7 +58,7 @@ const latestDate = new Date(lastDay).toLocaleDateString('en-GB', { day: 'numeric
       <div>
         <ol class="work-list">
           {featured.map((project) => (
-            <li>
+            <li class={`hue-${slugify(project.title)}`}>
               <a href={`/work/${slugify(project.title)}`}>
                 <span class="work-name">
                   <strong>{project.title}</strong>

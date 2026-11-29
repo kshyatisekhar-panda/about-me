@@ -69,7 +69,7 @@ const fmt = (iso: string) =>
       {bars.map((bar, i) => (
         <li>
           <a
-            class:list={['yl-row', { 'is-ongoing': bar.ongoing }]}
+            class:list={['yl-row', `hue-${bar.id}`, { 'is-ongoing': bar.ongoing }]}
             href={bar.href ?? `/work/${bar.id}`}
             target={bar.href ? '_blank' : undefined}
             rel={bar.href ? 'noopener' : undefined}
