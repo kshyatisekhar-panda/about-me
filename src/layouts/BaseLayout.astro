@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Search from '../components/Search.astro';
 import { person } from '../data/profile';
 
 interface Props {
@@ -59,6 +60,7 @@ const ogImage = Astro.site ? new URL(image, Astro.site).href : image;
       <slot />
     </main>
     <Footer />
+    <Search />
   </body>
 </html>
 

@@ -172,6 +172,238 @@ a:hover {
   text-decoration-color: #fff;
 }
 
+/* Search trigger */
+.search-btn,
+.link-btn {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-btn {
+  color: var(--ink-2);
+}
+
+.search-btn:hover {
+  color: var(--ink);
+}
+
+.on-photo .search-btn {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.on-photo .search-btn:hover {
+  color: #fff;
+}
+
+.link-btn {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.link-btn:hover {
+  color: var(--red);
+}
+
+kbd {
+  font-family: var(--mono);
+  font-size: 0.75em;
+  line-height: 1;
+  padding: 3px 6px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  opacity: 0.7;
+}
+
+/* Search dialog */
+.ask {
+  width: min(680px, calc(100vw - 24px));
+  max-height: min(78vh, 720px);
+  margin: 10vh auto auto;
+  padding: 0;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.ask[open] {
+  display: flex;
+  flex-direction: column;
+  animation: ask-in 0.18s ease-out;
+}
+
+@keyframes ask-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.ask::backdrop {
+  background: rgba(10, 12, 14, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.ask-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.ask-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.ask-prompt {
+  font-family: var(--mono);
+  color: var(--red);
+  font-size: 1.2rem;
+}
+
+.ask-field input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 1.2rem;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+.ask-field input::placeholder {
+  color: var(--ink-3);
+}
+
+.ask-field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.ask-close {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+
+.ask-body {
+  overflow-y: auto;
+  padding: 8px 20px 12px;
+  flex: 1;
+}
+
+.ask-status {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+  padding: 8px 0 4px;
+  min-height: 1.6em;
+}
+
+.ask-results a {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 4px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.ask-results a:hover .ask-title,
+.ask-results a:focus-visible .ask-title {
+  color: var(--red);
+}
+
+.ask-rank {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--red);
+  padding-top: 2px;
+}
+
+.ask-hit {
+  display: block;
+}
+
+.ask-meta {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.ask-title {
+  display: block;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 2px 0;
+}
+
+.ask-snippet {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+
+.ask mark {
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: inset 0 -0.4em 0 rgba(158, 43, 30, 0.18);
+}
+
+.ask-empty p {
+  font-size: 0.9rem;
+  color: var(--ink-3);
+  margin: 4px 0 10px;
+}
+
+.ask-empty ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.ask-empty button {
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 0.2em;
+}
+
+.ask-foot {
+  font-size: 0.8rem;
+  color: var(--ink-3);
+  padding: 12px 20px;
+  border-top: 1px solid var(--rule);
+  background: var(--paper-2);
+}
+
 /* ========== Hero ========== */
 .hero {
   position: relative;
@@ -191,6 +423,24 @@ a:hover {
   height: 100%;
   object-fit: cover;
   object-position: 50% 40%;
+  transform-origin: 60% 40%;
+  animation: drift 40s ease-in-out infinite alternate;
+}
+
+/* The aurora moves, slowly. Off for anyone who asks for less motion. */
+@keyframes drift {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(-1.5%, 1%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero img {
+    animation: none;
+  }
 }
 
 .hero::after {
@@ -1148,6 +1398,16 @@ figcaption,
 
   .site-nav .hide-sm {
     display: none;
+  }
+
+  .search-btn kbd,
+  .link-btn kbd {
+    display: none;
+  }
+
+  .ask {
+    margin-top: 12px;
+    max-height: calc(100svh - 24px);
   }
 
   .rows > li,

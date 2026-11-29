@@ -13,7 +13,7 @@ const items = [
   { label: 'Work', href: '/#work', key: 'work', hideSmall: true },
   { label: 'Writing', href: '/blog', key: 'blog', hideSmall: false },
   { label: 'Résumé', href: '/resume', key: 'resume', hideSmall: false },
-  { label: 'Contact', href: '/#contact', key: 'contact', hideSmall: false },
+  { label: 'Contact', href: '/#contact', key: 'contact', hideSmall: true },
 ];
 ---
 
@@ -27,6 +27,11 @@ const items = [
             <a href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a>
           </li>
         ))}
+        <li>
+          <button class="search-btn" type="button" data-open-search aria-label="Search this site">
+            Search <kbd>/</kbd>
+          </button>
+        </li>
       </ul>
     </nav>
   </div>

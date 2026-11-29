@@ -1,0 +1,105 @@
+// Built at compile time: every searchable piece of the site as a small document.
+// The browser ranks these with BM25 (see components/Search.astro).
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { featured, projects, experience, earlyExperience, education, skills, links, person } from '../data/profile';
+
+interface Doc {
+  section: string;
+  title: string;
+  text: string;
+  url: string;
+}
+
+const stripMarkdown = (md: string) =>
+  md
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[#>*_`|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+export const GET: APIRoute = async () => {
+  const docs: Doc[] = [];
+
+  for (const p of featured) {
+    docs.push({
+      section: 'Projects',
+      title: p.title,
+      text: `${p.context}. ${p.description} Built with ${p.tech.join(', ')}.`,
+      url: '/#projects',
+    });
+  }
+
+  for (const p of projects) {
+    docs.push({ section: 'Earlier projects', title: p.title, text: `${p.description} ${p.tech.join(', ')}.`, url: p.url });
+  }
+
+  for (const employer of experience) {
+    for (const role of employer.roles) {
+      docs.push({
+        section: 'Work',
+        title: `${role.title}, ${employer.company}`,
+        text: `${role.period}. ${employer.location}. ${role.skills.join(', ')}.`,
+        url: '/#work',
+      });
+    }
+  }
+
+  for (const item of earlyExperience) {
+    docs.push({ section: 'Work', title: `${item.title}, ${item.company}`, text: `${item.period}. ${item.description}`, url: '/#work' });
+  }
+
+  docs.push({
+    section: 'Education',
+    title: education.degree,
+    text: `${education.school}, ${education.location}. ${education.period}.`,
+    url: '/#work',
+  });
+
+  for (const row of skills) {
+    docs.push({ section: 'Tools', title: row.group, text: row.items.join(', '), url: '/#skills' });
+  }
+
+  const posts = (await getCollection('blog')).filter((post) => !post.data.draft);
+  for (const post of posts) {
+    docs.push({
+      section: 'Writing',
+      title: post.data.title,
+      text: `${post.data.description} ${post.data.tags.join(' ')} ${stripMarkdown(post.body ?? '')}`.slice(0, 4000),
+      url: `/blog/${post.id}`,
+    });
+  }
+
+  docs.push(
+    {
+      section: 'Outside work',
+      title: 'Cricket',
+      text: 'All rounder in the Swedish Cricket Federation: 18 matches, 67 runs and 20 wickets. Highlights on Instagram.',
+      url: '/#outside',
+    },
+    {
+      section: 'Outside work',
+      title: 'Photography and travel',
+      text: 'Northern lights in Kiruna and Abisko, Trollstigen in Norway, winter camps and Stockholm at dusk. Travel videos on YouTube.',
+      url: '/#outside',
+    },
+    {
+      section: 'Contact',
+      title: 'Get in touch',
+      text: `Email ${person.email}. LinkedIn, GitHub, dev.to and YouTube. Based in ${person.location}.`,
+      url: '/#contact',
+    },
+    {
+      section: 'Résumé',
+      title: 'Résumé',
+      text: `${person.summary} Printable résumé, save as PDF.`,
+      url: '/resume',
+    }
+  );
+
+  return new Response(JSON.stringify({ docs, source: links.github + '/rag-from-scratch' }), {
+    headers: { 'Content-Type': 'application/json' },
+  });
+};
