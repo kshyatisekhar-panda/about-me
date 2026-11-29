@@ -10,7 +10,7 @@ export const person = {
   email: 'kshyatisekhar.dev@gmail.com',
   careerStart: 2018,
   summary:
-    'AI engineer with 8+ years of full stack experience in TypeScript, React and Node.js. Builds retrieval systems, MCP tools and governed LLM gateways, and ships them the way production web software is shipped: typed, tested and measured. Worked across India and Sweden, from trainee to senior analyst.',
+    'AI engineer with 8+ years of full stack experience in TypeScript, React and Node.js. Builds agent driven web development with Claude at work: web development agents, Claude skills and an orchestrator that coordinates them. On the side builds retrieval systems, MCP tools and governed LLM gateways, typed, tested and measured. Worked across India and Sweden, from trainee to senior analyst.',
 };
 
 export const links = {
@@ -26,6 +26,7 @@ export interface Role {
   title: string;
   period: string;
   skills: string[];
+  summary?: string;
 }
 
 export interface Employer {
@@ -46,7 +47,8 @@ export const experience: Employer[] = [
       {
         title: 'Senior Analyst, Software Development',
         period: 'Sep 2024 to present',
-        skills: ['TypeScript', 'React', 'Node.js', 'Kubernetes', 'Agile'],
+        summary: 'Builds agent driven web development with Claude: agents that build and change web applications, Claude skills that encode how projects are built, and an orchestrator that coordinates them.',
+        skills: ['Claude', 'AI agents', 'Claude skills', 'Agent orchestration', 'TypeScript', 'React', 'Node.js', 'Kubernetes'],
       },
       {
         title: 'Analyst, Software Development',

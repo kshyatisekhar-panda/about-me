@@ -65,6 +65,7 @@ const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
                 <li>
                   <span>{role.title}</span>
                   <span>{role.period}</span>
+                  {role.summary && <p class="resume-role-summary">{role.summary}</p>}
                 </li>
               ))}
             </ul>
