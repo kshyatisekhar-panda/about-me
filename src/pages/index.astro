@@ -2,9 +2,12 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import YearLog from '../components/YearLog.astro';
-import { person, links, projects, featured, openSource, yearLog, slugify } from '../data/profile';
+import { person, links, projects, featured, openSource, yearLog, travel, slugify } from '../data/profile';
 
 const years = new Date().getFullYear() - person.careerStart;
+// Public repositories on GitHub that are my own, not forks. Checked 30 Nov 2026.
+const publicRepos = 19;
+const releaseCount = yearLog.rows.filter((r) => !r.href).length;
 
 const posts = (await getCollection('blog'))
   .filter((post) => !post.data.draft)
@@ -110,20 +113,38 @@ const latestDate = new Date(lastDay).toLocaleDateString('en-GB', { day: 'numeric
       </div>
     </section>
 
-    <section class="block" id="background" aria-labelledby="background-title">
+    <section class="block" id="about" aria-labelledby="about-title">
       <div>
-        <h2 class="block-label" id="background-title">Background</h2>
+        <h2 class="block-label" id="about-title">About me</h2>
       </div>
-      <div class="prose-short">
-        <p>
-          {years} years in software, all within Gateway Group: trainee in Ahmedabad in 2018, then software
-          engineer, analyst, and since 2024 Senior Analyst in Stockholm. B.Tech in Computer Science.
-          The full history is in my <a href="/resume">résumé</a>.
-        </p>
-        <p>
-          Outside work I play cricket in the Swedish Cricket Federation and photograph the north. That
-          lives on its own <a href="/hobbies">hobbies page</a>.
-        </p>
+      <div>
+        <div class="prose-short about-text">
+          <p>
+            I'm an engineer who has spent {years} years building web applications, and I love turning an
+            idea into something fast, clear and genuinely useful.
+          </p>
+          <p>
+            I work across the whole stack: React and TypeScript on the front, Node.js behind it, and cloud
+            setups on Google Cloud and AWS. I started as a trainee in Ahmedabad in 2018 and have been in
+            Stockholm since 2024, now as a Senior Analyst at Gateway Digital Sweden.
+          </p>
+          <p>
+            This year my own work moved into AI. I build retrieval systems, MCP tools and LLM gateways, and
+            I measure every one of them so I know it actually works.
+          </p>
+          <p>
+            Outside work I play cricket in the Swedish Cricket Federation and travel with a camera. Whether
+            it's a long bowling spell or a new city, I bring the same energy and curiosity to it. There is
+            more on my <a href="/hobbies">hobbies page</a>, and the full history is in my
+            <a href="/resume">résumé</a>.
+          </p>
+        </div>
+        <dl class="about-stats">
+          <div><dt>Years building software</dt><dd>{years}</dd></div>
+          <div><dt>Open source repositories</dt><dd>{publicRepos}</dd></div>
+          <div><dt>Releases in {yearLog.year}</dt><dd>{releaseCount}</dd></div>
+          <div><dt>Countries travelled</dt><dd>{travel.length}</dd></div>
+        </dl>
       </div>
     </section>
   </div>
