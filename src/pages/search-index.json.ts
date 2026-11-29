@@ -87,7 +87,7 @@ export const GET: APIRoute = async () => {
     {
       section: 'Outside work',
       title: 'Cricket',
-      text: 'All rounder in the Swedish Cricket Federation: 18 matches, 67 runs and 20 wickets. Highlights on Instagram.',
+      text: 'All rounder in the Swedish Cricket Federation. Player profile on CricClubs, highlights on Instagram.',
       url: '/hobbies',
     },
     {

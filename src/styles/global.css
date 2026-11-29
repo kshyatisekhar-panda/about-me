@@ -2108,43 +2108,6 @@ a.yl-row:focus-visible .yl-label strong {
   color: rgba(247, 245, 240, 0.7);
 }
 
-.hob-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--ink);
-}
-
-.hob-stats > div {
-  display: flex;
-  flex-direction: column-reverse;
-  padding: 16px 0 20px;
-  border-bottom: 1px solid var(--rule);
-}
-
-.hob-stats > div + div {
-  padding-left: 20px;
-  border-left: 1px solid var(--rule);
-}
-
-.hob-stats dd {
-  font-size: clamp(2.6rem, 6vw, 4rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: #2c6a4b;
-}
-
-.hob-stats dt {
-  color: var(--ink-3);
-  margin-top: 6px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .hob-stats dd {
-    color: #84c7a3;
-  }
-}
-
 .hob-links {
   display: flex;
   flex-wrap: wrap;
@@ -2169,4 +2132,8 @@ a.yl-row:focus-visible .yl-label strong {
   .hob-grid figure:not(.wide) img {
     aspect-ratio: 3 / 4;
   }
+}
+
+.prose-short + .hob-grid {
+  margin-top: 36px;
 }
