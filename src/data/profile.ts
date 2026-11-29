@@ -47,7 +47,7 @@ export const experience: Employer[] = [
       {
         title: 'Senior Analyst, Software Development',
         period: 'Sep 2024 to present',
-        summary: 'Builds agent driven web development with Claude Code, Codex and GitHub Copilot: agents that build and change web applications, skills that encode how projects are built, and an orchestrator that coordinates them.',
+        summary: 'Since 2025, agent driven web development with Claude Code, Codex and GitHub Copilot: agents that build and change web applications, skills that encode how projects are built, and an orchestrator that coordinates them. Before that, full stack work in TypeScript, React and Node.js on Kubernetes.',
         skills: ['AI agents', 'Claude Code', 'Codex', 'GitHub Copilot', 'Agent orchestration', 'TypeScript', 'React', 'Node.js'],
       },
       {
