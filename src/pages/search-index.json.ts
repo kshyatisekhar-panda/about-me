@@ -93,7 +93,7 @@ export const GET: APIRoute = async () => {
     {
       section: 'Outside work',
       title: 'Photography and travel',
-      text: 'Northern lights in Kiruna and Abisko, Trollstigen in Norway, winter camps and Stockholm at dusk. Travel videos on YouTube.',
+      text: '17 countries and 79 places: Sweden, Norway, India, Spain, Belgium, Germany, the Netherlands, Poland, Slovenia, Lithuania, the UAE, Romania, Czech Republic, Hungary, Latvia, Denmark and Finland. Northern lights in Kiruna and Abisko, Trolltunga and Trollstigen. Travel videos on YouTube.',
       url: '/hobbies',
     },
     {

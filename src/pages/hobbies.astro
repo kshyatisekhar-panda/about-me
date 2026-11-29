@@ -1,12 +1,14 @@
 ---
 // Life outside work: cricket, photographs and travel. Kept off the main page on purpose.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { heroPhoto, breakPhoto, photos, links, cricket } from '../data/profile';
+import { heroPhoto, breakPhoto, photos, links, cricket, travel } from '../data/profile';
 
 const grid = [
   { src: breakPhoto.src, alt: breakPhoto.alt, location: breakPhoto.caption, wide: true },
   ...photos.map((p) => ({ src: p.src, alt: p.alt, location: p.location, wide: false })),
 ];
+
+const placeCount = travel.reduce((n, c) => n + c.places.length, 0);
 ---
 
 <BaseLayout
@@ -54,7 +56,7 @@ const grid = [
       <div>
         <div class="prose-short">
           <p>
-            Trips through Sweden and Norway, from Kiruna and Abisko to Trollstigen. I film and edit the
+            {travel.length} countries so far, from the Arctic in Kiruna to the fjords of Norway. I film and edit the
             videos myself.
           </p>
           <p class="hob-links">
@@ -69,6 +71,30 @@ const grid = [
             </figure>
           ))}
         </div>
+      </div>
+    </section>
+
+    <section class="block" id="places" aria-labelledby="places-title">
+      <div>
+        <h2 class="block-label" id="places-title">Places</h2>
+        <p class="block-note">Every trip I have a folder of photos for.</p>
+      </div>
+      <div>
+        <p class="places-total">
+          <span><strong>{travel.length}</strong> countries</span>
+          <span><strong>{placeCount}</strong> places</span>
+        </p>
+        <ul class="places">
+          {travel.map((c) => (
+            <li>
+              <span class="places-country">
+                {c.country}
+                {c.home && <em>home</em>}
+              </span>
+              <span class="places-list">{c.places.join(', ')}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
 
