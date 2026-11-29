@@ -537,6 +537,39 @@ kbd {
   transition: background-color 0.15s, height 0.15s;
 }
 
+/* Bars draw in left to right, one row after another */
+.yl-bar {
+  animation: yl-draw 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 200ms);
+}
+
+@keyframes yl-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.yl-date {
+  animation: yl-fade 0.5s ease both;
+  animation-delay: calc(var(--i, 0) * 110ms + 700ms);
+}
+
+@keyframes yl-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yl-bar,
+  .yl-date {
+    animation: none;
+  }
+}
+
 .is-ongoing .yl-bar {
   background: linear-gradient(to right, var(--ink) 80%, var(--red));
 }

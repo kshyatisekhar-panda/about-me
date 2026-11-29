@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { person, links, experience, earlyExperience, education, skills } from '../data/profile';
+import { person, links, experience, earlyExperience, education, skills, featured, openSource } from '../data/profile';
 
 const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
@@ -25,6 +25,30 @@ const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
     <section class="resume-section">
       <h2>Summary</h2>
       <div><p>{person.summary}</p></div>
+    </section>
+
+    <section class="resume-section">
+      <h2>Selected projects, {new Date().getFullYear()}</h2>
+      <div>
+        {featured.map((project) => (
+          <div class="resume-job">
+            <div class="resume-job-head">
+              <strong><a href={project.links[0].url} target="_blank" rel="noopener">{project.title}</a></strong>
+              <span>{project.context}</span>
+            </div>
+            <p class="resume-dim">{project.resumeLine}</p>
+          </div>
+        ))}
+        {openSource.map((item) => (
+          <div class="resume-job">
+            <div class="resume-job-head">
+              <strong><a href={item.url} target="_blank" rel="noopener">{item.title}</a></strong>
+              <span>Open source, {item.status.toLowerCase()}</span>
+            </div>
+            <p class="resume-dim">{item.description}</p>
+          </div>
+        ))}
+      </div>
     </section>
 
     <section class="resume-section">

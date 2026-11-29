@@ -63,10 +63,10 @@ const fmt = (iso: string) =>
           <span>{job.detail}</span>
         </span>
         <span class="yl-track">
-          <span class="yl-bar" style={`left:${clamp(pct(job.start))}%;width:${today - clamp(pct(job.start))}%`}></span>
+          <span class="yl-bar" style={`left:${clamp(pct(job.start))}%;width:${today - clamp(pct(job.start))}%;--i:0`}></span>
         </span>
       </li>
-      {bars.map((bar) => (
+      {bars.map((bar, i) => (
         <li>
           <a
             class:list={['yl-row', { 'is-ongoing': bar.ongoing }]}
@@ -80,12 +80,12 @@ const fmt = (iso: string) =>
               <span>{bar.detail}</span>
             </span>
             <span class="yl-track">
-              <span class="yl-bar" style={`left:${bar.left}%;width:${bar.width}%`}></span>
+              <span class="yl-bar" style={`left:${bar.left}%;width:${bar.width}%;--i:${i + 1}`}></span>
               <span
                 class="yl-date"
-                style={bar.left + bar.width > 72
+                style={(bar.left + bar.width > 72
                   ? `right:${100 - bar.left}%;padding-right:10px`
-                  : `left:${bar.left + bar.width}%;padding-left:10px`}
+                  : `left:${bar.left + bar.width}%;padding-left:10px`) + `;--i:${i + 1}`}
               >
                 {bar.start === bar.end ? fmt(bar.start) : `${fmt(bar.start)} to ${fmt(bar.end)}`}
               </span>

@@ -121,6 +121,7 @@ export const skills = [
 export const featured = [
   {
     title: 'RAG from Scratch',
+    resumeLine: 'Hybrid BM25 and vector retrieval in about 750 lines of Python with no frameworks. Finds the right page in the top 10 for 37 of 38 eval questions.',
     year: '2026',
     context: 'Open source',
     description:
@@ -142,6 +143,7 @@ export const featured = [
   },
   {
     title: 'Claude SEO Kit',
+    resumeLine: 'Claude Code plugin that audits a site against 75 SEO checks, fixes issues in code and keeps them out with a CI check.',
     year: '2026',
     context: 'Claude Code plugin, v2',
     description:
@@ -162,6 +164,7 @@ export const featured = [
   },
   {
     title: 'Fikarutten',
+    resumeLine: 'Bilingual guide to 56 cafes in four Swedish cities, built for search, with structured data limited to verified facts.',
     year: '2026',
     context: 'Live',
     description:
@@ -178,6 +181,7 @@ export const featured = [
   },
   {
     title: 'AI Governance Gateway',
+    resumeLine: 'Kong and TypeScript gateway that masks personal data, blocks prompt injection, enforces budgets and audits every LLM call.',
     year: '2026',
     context: 'Atlas Copco hackathon, with Kong',
     description:
@@ -197,6 +201,7 @@ export const featured = [
   },
   {
     title: 'Component Sourcing Compass',
+    resumeLine: 'MCP tools that let an LLM answer bill of materials, cost and EU REACH compliance questions.',
     year: '2026',
     context: 'Atlas Copco hackathon, with Cline',
     description:

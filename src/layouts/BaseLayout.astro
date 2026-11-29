@@ -2,7 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Search from '../components/Search.astro';
-import { person } from '../data/profile';
+import { person, links } from '../data/profile';
 
 interface Props {
   title?: string;
@@ -19,12 +19,27 @@ const {
   current,
   type = 'website',
   overlayHeader = false,
-  image = '/work/fikarutten.jpg',
+  image = '/og.png',
 } = Astro.props;
 
 const fullTitle = title ? `${title} · ${person.name}` : `${person.name}, ${person.role} in Stockholm`;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL(image, Astro.site).href : image;
+
+// Tells search engines who this site is about. Only facts that are on the page.
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  jobTitle: person.title,
+  description: person.summary,
+  url: Astro.site?.href,
+  worksFor: { '@type': 'Organization', name: person.employer },
+  address: { '@type': 'PostalAddress', addressLocality: 'Stockholm', addressCountry: 'SE' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Centurion University of Technology and Management' },
+  knowsAbout: ['Retrieval augmented generation', 'Model Context Protocol', 'LLM gateways', 'TypeScript', 'React', 'Node.js', 'Kubernetes'],
+  sameAs: [links.github, links.linkedin, links.devto, links.youtube],
+};
 ---
 
 <!doctype html>
@@ -51,6 +66,8 @@ const ogImage = Astro.site ? new URL(image, Astro.site).href : image;
       href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap"
       rel="stylesheet"
     />
+    <link rel="sitemap" href="/sitemap.xml" />
+    {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(personLd)} />}
     <slot name="head" />
   </head>
   <body>
