@@ -1,19 +1,19 @@
 /* ==========================================================
-   Kshyatisekhar Panda: the work, shown as evidence.
-   One typeface (Schibsted Grotesk), ink on paper, Falu red as the
-   only accent.
+   Kshyatisekhar Panda. Space Grotesk headings, Inter text,
+   indigo as the accent, one colour per project.
    ========================================================== */
 :root {
-  --paper: #f4f2ed;
-  --paper-2: #ebe8e1;
-  --ink: #151515;
-  --ink-2: #4f4c47;
-  --ink-3: #6e6a63;
-  --rule: #d6d2c9;
-  --red: #9e2b1e;
-  --red-ink: #7f2015;
+  --paper: #f8f8fc;
+  --paper-2: #f0f0f7;
+  --ink: #1a1a2e;
+  --ink-2: #45455c;
+  --ink-3: #5f5f78;
+  --rule: #e2e2ee;
+  --red: #5b52e0;
+  --red-ink: #4a41c9;
 
-  --font: 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font: 'Inter', system-ui, sans-serif;
+  --font-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   --wide: 1280px;
@@ -25,14 +25,14 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #121212;
-    --paper-2: #1b1b1a;
-    --ink: #ecebe7;
-    --ink-2: #b4b1aa;
-    --ink-3: #8f8c86;
-    --rule: #2c2b29;
-    --red: #e38672;
-    --red-ink: #f0a596;
+    --paper: #0b0b12;
+    --paper-2: #13131d;
+    --ink: #e6e6ef;
+    --ink-2: #b3b3c6;
+    --ink-3: #8e8ea6;
+    --rule: #262636;
+    --red: #8b83ff;
+    --red-ink: #a9a3ff;
     color-scheme: dark;
   }
 }
@@ -2282,4 +2282,63 @@ a.yl-row:focus-visible .yl-label strong {
   font-size: 0.92rem;
   color: var(--ink-2);
   max-width: 62ch;
+}
+
+/* ==========================================================
+   Shared look: headings in Space Grotesk, a sticky glass header
+   ========================================================== */
+h1,
+h2,
+h3,
+.site-name,
+.page-title,
+.case-title,
+.article-title {
+  font-family: var(--font-head);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--rule) 70%, transparent);
+}
+
+.site-header .wrap {
+  align-items: center;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.site-name {
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+.site-name span {
+  color: var(--red);
+}
+
+.site-nav ul {
+  gap: 22px;
+  font-size: 0.9rem;
+  align-items: center;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current='page'] {
+  text-decoration: none;
+  color: var(--red);
+}
+
+html {
+  scroll-padding-top: 76px;
+}
+
+::selection {
+  background: var(--red);
+  color: #fff;
 }

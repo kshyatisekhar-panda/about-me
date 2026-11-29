@@ -8,17 +8,20 @@ interface Props {
 const { current } = Astro.props;
 
 const items = [
-  { label: 'Projects', href: '/#projects', key: 'projects', hideSmall: true },
-  { label: 'Writing', href: '/blog', key: 'blog', hideSmall: false },
+  { label: 'About', href: '/#about', key: 'about', hideSmall: true },
+  { label: 'Experience', href: '/#experience', key: 'experience', hideSmall: true },
+  { label: 'Projects', href: '/#projects', key: 'projects', hideSmall: false },
+  { label: 'Skills', href: '/#skills', key: 'skills', hideSmall: true },
+  { label: 'Writing', href: '/blog', key: 'blog', hideSmall: true },
+  { label: 'Beyond code', href: '/hobbies', key: 'hobbies', hideSmall: true },
   { label: 'Résumé', href: '/resume', key: 'resume', hideSmall: false },
-  { label: 'Hobbies', href: '/hobbies', key: 'hobbies', hideSmall: true },
   { label: 'Contact', href: '/#contact', key: 'contact', hideSmall: true },
 ];
 ---
 
 <header class="site-header">
   <div class="wrap">
-    <a href="/" class="site-name">{person.name}</a>
+    <a href="/" class="site-name" aria-label={person.name}>KP<span>.</span></a>
     <nav class="site-nav" aria-label="Main">
       <ul>
         {items.map((item) => (
