@@ -2247,3 +2247,27 @@ a.yl-row:focus-visible .yl-label strong {
     border-left: none;
   }
 }
+
+.about-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.about-aside {
+  font-size: 0.95rem !important;
+  color: var(--ink-3) !important;
+}
+
+@media (max-width: 640px) {
+  .about-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-stats > div:nth-child(3) {
+    padding-left: 16px;
+    border-left: 1px solid var(--rule);
+  }
+
+  .about-stats > div + div {
+    padding-left: 12px;
+  }
+}
