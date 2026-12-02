@@ -4,13 +4,13 @@
 export const person = {
   name: 'Kshyatisekhar Panda',
   role: 'AI Engineer',
-  title: 'Senior Analyst, Software Development',
+  title: 'Senior Analyst Programmer',
   employer: 'Gateway Digital Sweden AB',
   location: 'Stockholm, Sweden',
   email: 'kshyatisekhar.dev@gmail.com',
   careerStart: 2018,
   summary:
-    'AI engineer with 8+ years of full stack experience in TypeScript, React and Node.js. Builds agent driven web development at work with Claude Code, Codex and GitHub Copilot: web development agents, reusable skills and an orchestrator that coordinates them. On the side builds retrieval systems, MCP tools and governed LLM gateways, typed, tested and measured. Worked across India and Sweden, from trainee to senior analyst.',
+    'AI engineer with 8+ years of full stack experience in TypeScript, React and Node.js. Builds agent driven web development at work with Claude Code, Codex and GitHub Copilot: web development agents, reusable skills and an orchestrator that coordinates them. On the side builds retrieval systems, MCP tools and governed LLM gateways, typed, tested and measured. Worked across India and Sweden, from trainee to senior analyst programmer.',
 };
 
 export const links = {
@@ -47,9 +47,9 @@ export const experience: Employer[] = [
     period: '2022 to present',
     roles: [
       {
-        title: 'Senior Analyst, Software Development',
+        title: 'Senior Analyst Programmer',
         period: 'Sep 2024 to present',
-        summary: 'Onsite consultant. Since 2025 my focus is agent driven web development with Claude Code, Codex and GitHub Copilot: agents that build and change web applications, skills that encode how projects are built, and an orchestrator that coordinates them.',
+        summary: 'Onsite consultant in Stockholm. Since 2025 my focus is agent driven web development with Claude Code, Codex and GitHub Copilot: agents that build and change web applications, skills that encode how projects are built, and an orchestrator that coordinates them.',
         highlights: [
           'New features for a real time React application with WebSocket and Redux, and faster rendering of its UI components.',
           'Single sign on between on premise Active Directory and Azure AD.',
@@ -60,7 +60,7 @@ export const experience: Employer[] = [
         skills: ['AI agents', 'Claude Code', 'Codex', 'GitHub Copilot', 'React', 'Redux', 'WebSocket', 'Azure AD', 'Google Cloud'],
       },
       {
-        title: 'Analyst, Software Development',
+        title: 'Analyst Programmer',
         period: 'Aug 2022 to Sep 2024',
         summary: 'Onsite consultant on a Scandinavian sports data platform, front end and back end.',
         highlights: [
@@ -80,7 +80,7 @@ export const experience: Employer[] = [
     period: '2018 to 2022',
     roles: [
       {
-        title: 'Analyst, Software Development',
+        title: 'Analyst Programmer',
         period: 'Feb 2021 to Aug 2022',
         highlights: [
           'A real time race panel in React, Redux and WebSocket that tracks events across many tracks and races at once.',
@@ -257,7 +257,7 @@ export const featured = [
 // Re-check with: git log --author=kshyatisekhar --format=%ad --date=short
 export const yearLog = {
   year: 2026,
-  job: { label: 'Gateway Digital Sweden', detail: 'Senior Analyst, full time', start: '2026-01-01' },
+  job: { label: 'Gateway Digital Sweden', detail: 'Senior Analyst Programmer, onsite', start: '2026-01-01' },
   rows: [
     {
       id: 'node-fetch',
