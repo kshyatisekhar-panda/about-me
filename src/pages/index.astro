@@ -62,10 +62,7 @@ const skillRows = skills.filter((row) => row.group !== 'Exploring');
 <BaseLayout>
   <!-- Hero -->
   <section class="h-hero" aria-labelledby="name">
-    <div class="h-hero-media" aria-hidden="true">
-      <video src="/hero-bg.mp4" autoplay muted loop playsinline preload="metadata"></video>
-    </div>
-    <div class="h-hero-shade" aria-hidden="true"></div>
+    <div class="h-hero-bg" aria-hidden="true"></div>
 
     <div class="wrap h-hero-content">
       <p class="h-hello">Hello, I'm</p>
@@ -347,8 +344,4 @@ const skillRows = skills.filter((row) => row.group !== 'Exploring');
     })
   );
 
-  // Respect reduced motion: no looping video in the hero.
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelector<HTMLVideoElement>('.h-hero video')?.pause();
-  }
 </script>
