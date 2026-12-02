@@ -10,41 +10,38 @@ The more I use AI agents, the more I realise how unclear my communication used t
 
 As developers, we know we should write down the context up front. Honestly? I usually skipped it. Then after a few rounds of vague results, I would end up writing it all anyway.
 
-My full time work is agent driven web development with Claude Code, Codex and GitHub Copilot, so I see this every single day. Here is what it looked like, what I changed, and the examples I actually use.
+I work with Claude Code, Codex and GitHub Copilot every day, so I see this all the time. Here is what it looks like, what changed, and some examples.
 
-## The prompt I used to write
+## A vague prompt
 
-I recently rebuilt my portfolio with an AI agent. My first message was roughly this:
+A typical first message:
 
 ```text
-Rebrand my portfolio and make it look professional.
+Build a landing page for our new feature and make it look professional.
 ```
 
-The agent did a good job with the design. But it also:
+The agent will usually do a good job with the design. But it might also:
 
-- gave me a **job title** I do not use
-- listed **only one** of the tools I actually work with
-- described my main work as a **side project**
+- write the copy for **new visitors**, when the page is for existing customers
+- add **"Trusted by 10,000 teams"** and a few friendly testimonials, all invented
+- **restyle the shared header**, which breaks every other page
 
-Not one of those was a bug. I simply never said any of it. In my head it was obvious. On the page it did not exist.
+Not one of those is a bug. The agent was simply never told. In my head it was obvious. On the page it did not exist.
 
-## The prompt I write now
+## The same prompt, with context
 
 Same task, with the context I used to skip:
 
 ```text
-Rebrand my portfolio and make it look professional.
+Build a landing page for our new feature and make it look professional.
 
 Context:
-- Readers are recruiters and other engineers.
-- Use the job title from my CV. Never make one up.
-- My day job is building AI agents. I use Claude Code,
-  Codex and GitHub Copilot, not just one of them.
-- Side projects are listed in projects.md. Use only those.
+- Readers are existing customers who already use the product.
+- The feature is called Reports. The one line pitch is in docs/reports.md.
 
 Constraints:
-- No client names and no phone number on public pages.
-- Do not invent numbers. If something is missing, ask me.
+- Do not invent numbers, logos or testimonials. If something is missing, ask me.
+- Reuse the existing header and styles. Do not change shared components.
 
 Done when:
 - It works on a phone and in dark mode.
