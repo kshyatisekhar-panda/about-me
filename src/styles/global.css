@@ -2342,3 +2342,30 @@ html {
   background: var(--red);
   color: #fff;
 }
+
+.resume-highlights {
+  flex-basis: 100%;
+  margin: 6px 0 10px;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  max-width: 70ch;
+}
+
+.resume-highlights li + li {
+  margin-top: 3px;
+}
+
+@media print {
+  .resume-highlights {
+    font-size: 9.5pt;
+    color: #222;
+  }
+}
+
+.resume-roles .resume-highlights li {
+  display: list-item;
+  padding: 0;
+  color: var(--ink-2);
+}

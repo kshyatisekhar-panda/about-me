@@ -27,6 +27,8 @@ export interface Role {
   period: string;
   skills: string[];
   summary?: string;
+  // What I actually built in the role, from my own CV. No client names.
+  highlights?: string[];
 }
 
 export interface Employer {
@@ -47,13 +49,28 @@ export const experience: Employer[] = [
       {
         title: 'Senior Analyst, Software Development',
         period: 'Sep 2024 to present',
-        summary: 'Since 2025, agent driven web development with Claude Code, Codex and GitHub Copilot: agents that build and change web applications, skills that encode how projects are built, and an orchestrator that coordinates them. Before that, full stack work in TypeScript, React and Node.js on Kubernetes.',
-        skills: ['AI agents', 'Claude Code', 'Codex', 'GitHub Copilot', 'Agent orchestration', 'TypeScript', 'React', 'Node.js'],
+        summary: 'Onsite consultant. Since 2025 my focus is agent driven web development with Claude Code, Codex and GitHub Copilot: agents that build and change web applications, skills that encode how projects are built, and an orchestrator that coordinates them.',
+        highlights: [
+          'New features for a real time React application with WebSocket and Redux, and faster rendering of its UI components.',
+          'Single sign on between on premise Active Directory and Azure AD.',
+          'Upgraded a legacy app from React 16 to React 18 and cleared its Dependabot security alerts.',
+          'Moved service images from Container Registry to Artifact Registry on Google Cloud.',
+          'Led the move of a monorepo from environment based branches to a GitFlow setup.',
+        ],
+        skills: ['AI agents', 'Claude Code', 'Codex', 'GitHub Copilot', 'React', 'Redux', 'WebSocket', 'Azure AD', 'Google Cloud'],
       },
       {
         title: 'Analyst, Software Development',
         period: 'Aug 2022 to Sep 2024',
-        skills: ['TypeScript', 'React', 'Express.js', 'GitHub'],
+        summary: 'Onsite consultant on a Scandinavian sports data platform, front end and back end.',
+        highlights: [
+          'A React Progressive Web App for live event monitoring at stables: countdowns and race status pushed over WebSocket with no visible delay.',
+          'An Electron app for Windows servers that watches folders and uploads large images and raw files of 70 to 140 MB in the background, with JWT authentication.',
+          'Custom React components for a large sports system, with lazy loading, pagination and global search over big data sets.',
+          'Customer facing APIs for long polling and event subscriptions in Node.js and MongoDB.',
+          'Grafana monitoring panels and on call production support.',
+        ],
+        skills: ['TypeScript', 'React', 'PWA', 'Electron', 'Node.js', 'MongoDB', 'WebSocket', 'Grafana'],
       },
     ],
   },
@@ -65,7 +82,13 @@ export const experience: Employer[] = [
       {
         title: 'Analyst, Software Development',
         period: 'Feb 2021 to Aug 2022',
-        skills: ['Node.js', 'MongoDB', 'JavaScript'],
+        highlights: [
+          'A real time race panel in React, Redux and WebSocket that tracks events across many tracks and races at once.',
+          'Role based routing with on premise LDAP for sign in and permissions.',
+          'A web and mobile testing platform on the MERN stack, with test reports and video playback of each run.',
+          'A social media monitoring app that collects public mentions of brands and products and runs sentiment analysis on them.',
+        ],
+        skills: ['React', 'Redux', 'TypeScript', 'Node.js', 'MongoDB', 'PostgreSQL', 'Vue.js', 'AWS', 'LDAP'],
       },
       {
         title: 'Senior Software Engineer',
@@ -75,12 +98,18 @@ export const experience: Employer[] = [
       {
         title: 'Software Engineer',
         period: 'Aug 2018 to Feb 2021',
-        skills: ['Angular', 'JavaScript'],
+        highlights: [
+          'A digital scoring system for axe throwing competitions: group games, rounds and automatic winner selection.',
+          'The front end of a vehicle identification system that finds exact vehicle data through a JSON web API.',
+          'A virtual parts dismantling system on the MEAN stack that supplies new and recycled car parts with less manual work.',
+        ],
+        skills: ['Angular', 'Node.js', 'Laravel', 'MySQL', 'Kendo UI', 'AWS'],
       },
       {
         title: 'Project Trainee',
         period: 'Jan 2018 to Aug 2018',
-        skills: ['ASP.NET', 'GitLab'],
+        highlights: ['An event platform with event hosting, ticket booking and entertainment news.'],
+        skills: ['Angular', 'ASP.NET', 'Entity Framework', 'AWS'],
       },
     ],
   },
@@ -113,10 +142,10 @@ export const education = {
 export const skills = [
   { group: 'AI', items: ['AI agents and orchestration', 'Claude Code', 'Codex', 'GitHub Copilot', 'Claude API', 'Model Context Protocol', 'RAG and hybrid search', 'Embeddings and reranking', 'Retrieval evaluation', 'Kong AI Gateway', 'OpenRouter', 'Ollama'] },
   { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Java'] },
-  { group: 'Frontend', items: ['React', 'Next.js', 'Astro', 'Tailwind CSS', 'Progressive Web Apps'] },
-  { group: 'Backend', items: ['Node.js', 'Express', 'REST and GraphQL', 'WebSockets', 'Zod'] },
-  { group: 'Data', items: ['PostgreSQL', 'MongoDB', 'Oracle', 'numpy'] },
-  { group: 'Cloud and DevOps', items: ['Google Cloud', 'AWS', 'Kubernetes', 'Docker', 'Jenkins', 'Grafana', 'Vercel'] },
+  { group: 'Frontend', items: ['React', 'Redux', 'Next.js', 'Angular', 'Vue.js', 'Astro', 'Tailwind CSS', 'Progressive Web Apps', 'Electron'] },
+  { group: 'Backend', items: ['Node.js', 'Express', 'REST and GraphQL', 'WebSockets and Socket.IO', 'Long polling', 'Zod', 'Java'] },
+  { group: 'Data', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'DynamoDB', 'Oracle', 'numpy'] },
+  { group: 'Cloud and DevOps', items: ['Google Cloud', 'AWS', 'Kubernetes', 'Docker', 'Ansible', 'Jenkins', 'GitFlow', 'Grafana', 'Azure AD and LDAP', 'Vercel'] },
 ];
 
 // The current work, newest first. Shown in full on the homepage.

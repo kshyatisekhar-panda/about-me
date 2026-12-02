@@ -858,3 +858,30 @@ a.h-card:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* What I built in each role */
+.h-tl-list {
+  max-width: 66ch;
+  margin: 4px 0 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.h-tl-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.93rem;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.h-tl-list li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--red) 70%, transparent);
+}

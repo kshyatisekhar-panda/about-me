@@ -118,6 +118,8 @@ const skillRows = skills.filter((row) => row.group !== 'Exploring');
             I work across the whole stack: <strong>React</strong> and <strong>TypeScript</strong> on the front,
             <strong>Node.js</strong> behind it, and cloud setups on <strong>Google Cloud</strong> and
             <strong>AWS</strong>. I started as a trainee in Ahmedabad in 2018 and have been in Stockholm since 2022.
+            Four of those years went into <strong>real time systems</strong> for a Scandinavian sports data platform:
+            live race data over WebSocket, background uploaders and APIs that customers subscribe to.
           </p>
           <p>
             Since 2025 my full time work has been <strong>agent driven web development</strong>. I work with Claude
@@ -157,6 +159,11 @@ const skillRows = skills.filter((row) => row.group !== 'Exploring');
             <p class="h-tl-company">{role.company}</p>
             <p class="h-tl-meta">{role.period} · {role.location}</p>
             {role.summary && <p class="h-tl-desc">{role.summary}</p>}
+            {role.highlights && (
+              <ul class="h-tl-list">
+                {role.highlights.map((h) => <li>{h}</li>)}
+              </ul>
+            )}
             {role.skills.length > 0 && (
               <ul class="h-chips">
                 {role.skills.map((s) => <li>{s}</li>)}
