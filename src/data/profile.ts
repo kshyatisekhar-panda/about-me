@@ -3,14 +3,15 @@
 
 export const person = {
   name: 'Kshyatisekhar Panda',
-  role: 'AI Engineer',
+  role: 'Software Developer',
   title: 'Senior Analyst Programmer',
   employer: 'Gateway Digital Sweden AB',
   location: 'Stockholm, Sweden',
   email: 'kshyatisekhar.dev@gmail.com',
   careerStart: 2018,
+  site: 'https://kshyatisekhar-panda.vercel.app',
   summary:
-    'AI engineer with 8+ years of full stack experience in TypeScript, React and Node.js. Builds agent driven web development at work with Claude Code, Codex and GitHub Copilot: web development agents, reusable skills and an orchestrator that coordinates them. On the side builds retrieval systems, MCP tools and governed LLM gateways, typed, tested and measured. Worked across India and Sweden, from trainee to senior analyst programmer.',
+    'Software developer with 8+ years of full stack experience in TypeScript, React and Node.js, four of them on real time sports data systems. Since 2025 builds agent driven web development with Claude Code, Codex and GitHub Copilot: web development agents, reusable skills and an orchestrator that coordinates them. On the side builds retrieval systems, MCP tools and governed LLM gateways, typed, tested and measured. Worked across India and Sweden, from trainee to senior analyst programmer.',
 };
 
 export const links = {

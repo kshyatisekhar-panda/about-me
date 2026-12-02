@@ -8,8 +8,11 @@ const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
 <BaseLayout title="Résumé" current="resume" description={`Résumé of ${person.name}, ${person.title} in ${person.location}.`}>
   <div class="resume">
     <div class="resume-bar">
-      <span>Prints cleanly on A4 and Letter.</span>
-      <button class="print-btn" type="button" id="printBtn">Save as PDF</button>
+      <span>Updated December 2026. Prints cleanly on A4 and Letter.</span>
+      <span class="resume-actions">
+        <a class="print-btn" href="/Kshyatisekhar_Panda_Resume.pdf" download>Download PDF</a>
+        <button class="print-btn" type="button" id="printBtn">Print</button>
+      </span>
     </div>
 
     <header>
@@ -17,7 +20,8 @@ const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
       <p class="resume-role">{person.title}, {person.location}</p>
       <p class="resume-contact">
         <a href={`mailto:${person.email}`}>{person.email}</a>
-        <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a href={person.site}>{display(person.site)}</a>
+        <a href={links.linkedin} target="_blank" rel="noopener">{display(links.linkedin)}</a>
         <a href={links.github} target="_blank" rel="noopener">{display(links.github)}</a>
       </p>
     </header>
@@ -25,30 +29,6 @@ const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
     <section class="resume-section">
       <h2>Summary</h2>
       <div><p>{person.summary}</p></div>
-    </section>
-
-    <section class="resume-section">
-      <h2>Selected projects, {new Date().getFullYear()}</h2>
-      <div>
-        {featured.map((project) => (
-          <div class="resume-job">
-            <div class="resume-job-head">
-              <strong><a href={project.links[0].url} target="_blank" rel="noopener">{project.title}</a></strong>
-              <span>{project.context}</span>
-            </div>
-            <p class="resume-dim">{project.resumeLine}</p>
-          </div>
-        ))}
-        {openSource.map((item) => (
-          <div class="resume-job">
-            <div class="resume-job-head">
-              <strong><a href={item.url} target="_blank" rel="noopener">{item.title}</a></strong>
-              <span>Open source, {item.status.toLowerCase()}</span>
-            </div>
-            <p class="resume-dim">{item.description}</p>
-          </div>
-        ))}
-      </div>
     </section>
 
     <section class="resume-section">
@@ -80,6 +60,30 @@ const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
     </section>
 
     <section class="resume-section">
+      <h2>Selected projects, {new Date().getFullYear()}</h2>
+      <div>
+        {featured.map((project) => (
+          <div class="resume-job">
+            <div class="resume-job-head">
+              <strong><a href={project.links[0].url} target="_blank" rel="noopener">{project.title}</a></strong>
+              <span>{project.context}</span>
+            </div>
+            <p class="resume-dim">{project.resumeLine}</p>
+          </div>
+        ))}
+        {openSource.map((item) => (
+          <div class="resume-job">
+            <div class="resume-job-head">
+              <strong><a href={item.url} target="_blank" rel="noopener">{item.title}</a></strong>
+              <span>Open source, {item.status.toLowerCase()}</span>
+            </div>
+            <p class="resume-dim">{item.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="resume-section">
       <h2>Skills</h2>
       <dl class="resume-skills">
         {skills
@@ -105,11 +109,6 @@ const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
     </section>
 
     <section class="resume-section">
-      <h2>Languages</h2>
-      <p>{languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(", ")}.</p>
-    </section>
-
-    <section class="resume-section">
       <h2>Internships</h2>
       <div>
         {earlyExperience.map((item) => (
@@ -122,6 +121,11 @@ const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
           </div>
         ))}
       </div>
+    </section>
+
+    <section class="resume-section">
+      <h2>Languages</h2>
+      <p>{languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(', ')}.</p>
     </section>
   </div>
 </BaseLayout>
