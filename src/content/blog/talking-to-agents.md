@@ -38,7 +38,7 @@ Now I try to write the five lines of context before the one line of task. It fel
 
 I had a lot of rules that only lived in my head. Do not push before I have checked it. Do not put client names on public pages. Do not invent numbers.
 
-An agent cannot follow a rule it has never seen. So I wrote them down, once, and now every task starts with them. Writing them down also made me notice that I had never told some of my human colleagues either.
+An agent cannot follow a rule it has never seen. So I wrote them down, once, and now every task starts with them. It made me wonder how many of those rules a new colleague would know on their first day.
 
 ### Defining done
 
@@ -48,7 +48,7 @@ An agent cannot follow a rule it has never seen. So I wrote them down, once, and
 
 Clean. Modern. Professional. Impressive. I used those words a lot, and they mean something different to everyone, including agents.
 
-What worked much better was pointing at something real. When I said "I liked how my old website was divided into sections, take inspiration from it", the result was right on the first try. One example said more than a paragraph of adjectives.
+What worked much better was pointing at something real. When I said "I liked how my old website was divided into sections, take inspiration from it", the result was much closer to what I wanted. One example said more than a paragraph of adjectives.
 
 ### Checking that we understood the same thing
 
