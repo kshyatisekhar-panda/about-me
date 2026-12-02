@@ -22,9 +22,9 @@ Rebrand my portfolio and make it look professional.
 
 The agent did a good job with the design. But it also:
 
-- called me an **AI Engineer**, when my official title is Senior Analyst Programmer and my company is strict about titles
-- wrote that I use **Claude** for my work, when I use Claude Code, Codex and GitHub Copilot
-- described my AI work as a **side project**, when it is my full time job
+- gave me a **job title** I do not use
+- listed **only one** of the tools I actually work with
+- described my main work as a **side project**
 
 Not one of those was a bug. I simply never said any of it. In my head it was obvious. On the page it did not exist.
 
@@ -37,10 +37,10 @@ Rebrand my portfolio and make it look professional.
 
 Context:
 - Readers are recruiters and other engineers.
-- My official title is Senior Analyst Programmer. Never use another title.
-- At work I build AI agents, skills and an orchestrator with
-  Claude Code, Codex and GitHub Copilot. That is my full time job.
-- Side projects: RAG from Scratch, Claude SEO Kit, two hackathon entries.
+- Use the job title from my CV. Never make one up.
+- My day job is building AI agents. I use Claude Code,
+  Codex and GitHub Copilot, not just one of them.
+- Side projects are listed in projects.md. Use only those.
 
 Constraints:
 - No client names and no phone number on public pages.
