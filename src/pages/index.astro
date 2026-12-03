@@ -131,13 +131,22 @@ const skillRows = skills.filter((row) => row.group !== 'Exploring');
             every one of them so I know it actually works.
           </p>
         </div>
-        <div class="h-stats">
-          {highlights.map((h) => (
-            <div class="h-card h-stat">
-              <span class="h-stat-num">{h.number}</span>
-              <span class="h-stat-label">{h.label}</span>
-            </div>
-          ))}
+        <div>
+          <div class="h-stats">
+            {highlights.map((h) => (
+              <div class="h-card h-stat">
+                <span class="h-stat-num">{h.number}</span>
+                <span class="h-stat-label">{h.label}</span>
+              </div>
+            ))}
+          </div>
+          <a class="h-card h-arctic" href={`${links.github}?tab=achievements`} target="_blank" rel="noopener">
+            <span class="h-arctic-icon" aria-hidden="true">❄</span>
+            <span>
+              <strong>GitHub Arctic Code Vault Contributor</strong>
+              <span>My code from 2020 is archived in GitHub's vault in Svalbard, built to last 1,000 years.</span>
+            </span>
+          </a>
         </div>
       </div>
     </div>
