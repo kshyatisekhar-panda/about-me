@@ -1,0 +1,98 @@
+---
+// One page per case study from the day job. Same order on every page, so they can be compared:
+// context, problem, role, approach, result, what I learned, what I would do differently.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { caseStudies } from '../../data/profile';
+
+export function getStaticPaths() {
+  return caseStudies.map((study, i) => ({ params: { slug: study.slug }, props: { index: i } }));
+}
+
+const { index } = Astro.props;
+const study = caseStudies[index];
+const prev = caseStudies[(index - 1 + caseStudies.length) % caseStudies.length];
+const next = caseStudies[(index + 1) % caseStudies.length];
+---
+
+<BaseLayout title={study.title} description={study.lede} current="experience">
+  <article class={`case hue-${study.hue}`}>
+    <div class="case-band">
+      <div class="wrap">
+        <a class="article-back" href="/#case-studies">All case studies</a>
+        <header class="case-head">
+          <p class="masthead-kicker">Case study · {study.period}</p>
+          <h1 class="case-title">{study.title}</h1>
+          <p class="case-lede">{study.lede}</p>
+        </header>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <dl class="case-facts">
+        <div><dt>When</dt><dd>{study.period}</dd></div>
+        <div><dt>My role</dt><dd>{study.role}</dd></div>
+        <div><dt>Built with</dt><dd>{study.stack.join(', ')}</dd></div>
+        <div><dt>Outcome</dt><dd>{study.outcome}</dd></div>
+      </dl>
+
+      <div class="case-body cs-body">
+        <h2>Context</h2>
+        <p>{study.context}</p>
+
+        <h2>The problem</h2>
+        <p>{study.problem}</p>
+
+        <h2>My role</h2>
+        <p>{study.myRole}</p>
+
+        <h2>Approach</h2>
+        <ul>
+          {study.approach.map((step) => <li>{step}</li>)}
+        </ul>
+        {study.rejected && <p class="cs-rejected"><strong>What I decided against:</strong> {study.rejected}</p>}
+
+        <h2>Result</h2>
+        <p>{study.result}</p>
+        {study.resultTable && (
+          <div class="cs-table">
+            <table>
+              <thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+              <tbody>
+                {study.resultTable.map((r) => (
+                  <tr><th scope="row">{r.measure}</th><td>{r.before}</td><td>{r.after}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <h2>What I learned</h2>
+        <ul>
+          {study.learned.map((l) => <li>{l}</li>)}
+        </ul>
+
+        {study.differently && (
+          <>
+            <h2>What I would do differently</h2>
+            <ul>
+              {study.differently.map((d) => <li>{d}</li>)}
+            </ul>
+          </>
+        )}
+
+        <p class="cs-note">Written without employer, industry, product or colleague names. Numbers are about my own work only.</p>
+      </div>
+
+      <nav class="case-nav" aria-label="More case studies">
+        <a href={`/case-studies/${prev.slug}`} class={`hue-${prev.hue}`}>
+          <span>Previous</span>
+          <strong>{prev.title}</strong>
+        </a>
+        <a href={`/case-studies/${next.slug}`} class={`case-next hue-${next.hue}`}>
+          <span>Next</span>
+          <strong>{next.title}</strong>
+        </a>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>

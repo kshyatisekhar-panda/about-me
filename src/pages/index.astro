@@ -18,6 +18,7 @@ import {
   travel,
   photos,
   slugify,
+  caseStudies,
 } from '../data/profile';
 import '../styles/home.css';
 
@@ -118,8 +119,8 @@ const skillRows = skills.filter((row) => row.group !== 'Exploring');
             I work across the whole stack: <strong>React</strong> and <strong>TypeScript</strong> on the front,
             <strong>Node.js</strong> behind it, and cloud setups on <strong>Google Cloud</strong> and
             <strong>AWS</strong>. I started as a trainee in Ahmedabad in 2018 and have been in Stockholm since 2022.
-            Four of those years went into <strong>real time systems</strong> for a Scandinavian sports data platform:
-            live race data over WebSocket, background uploaders and APIs that customers subscribe to.
+            Six and a half of those years went into one <strong>real time operations platform</strong>: live signals
+            from on-site hardware, dashboards over WebSocket, desktop capture clients and data feeds for partners.
           </p>
           <p>
             Since 2025 my full time work has been <strong>agent driven web development</strong>. I work with Claude
@@ -156,7 +157,7 @@ const skillRows = skills.filter((row) => row.group !== 'Exploring');
   <section class="h-section h-alt" id="experience" aria-labelledby="exp-title">
     <div class="wrap">
       <h2 class="h-title" id="exp-title">Experience</h2>
-      <p class="h-subtitle">{years}+ years across India and Sweden, from trainee to senior analyst programmer.</p>
+      <p class="h-subtitle">{years}+ years across India and Sweden, from trainee to senior analyst programmer. The bigger pieces are written up as <a href="#case-studies">case studies</a>.</p>
 
       <ol class="h-timeline">
         {roles.map((role) => (
@@ -209,8 +210,26 @@ const skillRows = skills.filter((row) => row.group !== 'Exploring');
     </div>
   </section>
 
+  <!-- Case studies from the day job -->
+  <section class="h-section" id="case-studies" aria-labelledby="cs-title">
+    <div class="wrap">
+      <h2 class="h-title" id="cs-title">Case studies</h2>
+      <p class="h-subtitle">The bigger pieces of my day job, told without names: the problem, what I did, and what I learned.</p>
+      <div class="h-cases">
+        {caseStudies.map((s) => (
+          <a class={`h-card h-project hue-${s.hue}`} href={`/case-studies/${s.slug}`}>
+            <span class="h-project-kicker">{s.period}</span>
+            <h3>{s.title}</h3>
+            <p>{s.outcome}</p>
+            <span class="h-project-more">Read the case study <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- Projects -->
-  <section class="h-section" id="projects" aria-labelledby="projects-title">
+  <section class="h-section h-alt" id="projects" aria-labelledby="projects-title">
     <div class="wrap">
       <h2 class="h-title" id="projects-title">Projects</h2>
       <p class="h-subtitle">What I built on my own time this year. Each one has its own page with the evidence.</p>
@@ -257,7 +276,7 @@ const skillRows = skills.filter((row) => row.group !== 'Exploring');
   </section>
 
   <!-- Skills -->
-  <section class="h-section h-alt" id="skills" aria-labelledby="skills-title">
+  <section class="h-section" id="skills" aria-labelledby="skills-title">
     <div class="wrap">
       <h2 class="h-title" id="skills-title">Skills and technologies</h2>
       <div class="h-skills">
@@ -274,7 +293,7 @@ const skillRows = skills.filter((row) => row.group !== 'Exploring');
   </section>
 
   <!-- Writing -->
-  <section class="h-section" id="writing" aria-labelledby="writing-title">
+  <section class="h-section h-alt" id="writing" aria-labelledby="writing-title">
     <div class="wrap">
       <h2 class="h-title" id="writing-title">Writing</h2>
       <p class="h-subtitle">Notes from building things. Also on <a href={links.devto} target="_blank" rel="noopener">dev.to</a>.</p>
@@ -292,7 +311,7 @@ const skillRows = skills.filter((row) => row.group !== 'Exploring');
   </section>
 
   <!-- Beyond code -->
-  <section class="h-section h-alt" id="beyond-code" aria-labelledby="beyond-title">
+  <section class="h-section" id="beyond-code" aria-labelledby="beyond-title">
     <div class="wrap">
       <h2 class="h-title" id="beyond-title">Beyond code</h2>
       <p class="h-subtitle">Life isn't only semicolons and deployments.</p>
@@ -327,7 +346,7 @@ const skillRows = skills.filter((row) => row.group !== 'Exploring');
   </section>
 
   <!-- Contact -->
-  <section class="h-section" id="contact" aria-labelledby="contact-title">
+  <section class="h-section h-alt" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="h-contact">
         <h2 id="contact-title">Let's build something.</h2>

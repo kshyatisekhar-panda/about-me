@@ -927,3 +927,16 @@ a.h-card:hover {
     color: #67e8f9;
   }
 }
+
+/* Case studies: three equal cards */
+.h-cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 860px) {
+  .h-cases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

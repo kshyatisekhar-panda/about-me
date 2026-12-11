@@ -11,7 +11,7 @@ export const person = {
   careerStart: 2018,
   site: 'https://kshyatisekhar-panda.vercel.app',
   summary:
-    'Software developer with 8+ years of full stack experience in TypeScript, React and Node.js, four of them on real time sports data systems. Since 2025 builds agent driven web development with Claude Code, Codex and GitHub Copilot: web development agents, reusable skills and an orchestrator that coordinates them. On the side builds retrieval systems, MCP tools and governed LLM gateways, typed, tested and measured. Worked across India and Sweden, from trainee to senior analyst programmer.',
+    'Software developer with 8+ years of full stack experience in TypeScript, React and Node.js, six and a half of them on one real time operations platform. Since 2025 builds agent driven web development with Claude Code, Codex and GitHub Copilot: web development agents, reusable skills and an orchestrator that coordinates them. On the side builds retrieval systems, MCP tools and governed LLM gateways, typed, tested and measured. Worked across India and Sweden, from trainee to senior analyst programmer.',
 };
 
 export const links = {
@@ -63,11 +63,11 @@ export const experience: Employer[] = [
       {
         title: 'Analyst Programmer',
         period: 'Aug 2022 to Sep 2024',
-        summary: 'Onsite consultant on a Scandinavian sports data platform, front end and back end.',
+        summary: 'Onsite consultant on a real time operations platform, front end and back end.',
         highlights: [
-          'A React Progressive Web App for live event monitoring at stables: countdowns and race status pushed over WebSocket with no visible delay.',
+          'A public Progressive Web App in React that shows live countdowns and event status, pushed over WebSocket with no visible delay.',
           'An Electron app for Windows servers that watches folders and uploads large images and raw files of 70 to 140 MB in the background, with JWT authentication.',
-          'Custom React components for a large sports system, with lazy loading, pagination and global search over big data sets.',
+          'Custom React components for a large operations system, with lazy loading, pagination and global search over big data sets.',
           'Customer facing APIs for long polling and event subscriptions in Node.js and MongoDB.',
           'Grafana monitoring panels and on call production support.',
         ],
@@ -84,7 +84,7 @@ export const experience: Employer[] = [
         title: 'Analyst Programmer',
         period: 'Feb 2021 to Aug 2022',
         highlights: [
-          'A real time race panel in React, Redux and WebSocket that tracks events across many tracks and races at once.',
+          'A real time event panel in React, Redux and WebSocket that follows many live events at once.',
           'Role based routing with on premise LDAP for sign in and permissions.',
           'A web and mobile testing platform on the MERN stack, with test reports and video playback of each run.',
           'A social media monitoring app that collects public mentions of brands and products and runs sentiment analysis on them.',
@@ -403,4 +403,129 @@ export const languages = [
   { name: 'Odia', level: 'Native' },
   { name: 'Bengali', level: 'Native' },
   { name: 'Gujarati', level: 'Elementary' },
+];
+
+// Case studies from the day job. Written from my own work record with no employer, industry,
+// product or colleague names. Numbers are about my own work only.
+export interface CaseStudy {
+  slug: string;
+  hue: string;
+  title: string;
+  lede: string;
+  period: string;
+  role: string;
+  stack: string[];
+  outcome: string;
+  context: string;
+  problem: string;
+  myRole: string;
+  approach: string[];
+  rejected?: string;
+  result: string;
+  resultTable?: { measure: string; before: string; after: string }[];
+  learned: string[];
+  differently?: string[];
+}
+
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'legacy-modernisation',
+    hue: 'legacy',
+    title: 'Rolling out a legacy modernisation, one organisation at a time',
+    lede: 'Rebuilding desktop Oracle Forms as a web app, and adding a new organisation without touching the code of the one already live.',
+    period: '2025 to now',
+    role: 'Senior developer, now leading the onboarding of new organisations',
+    stack: ['React', 'MUI', 'TypeScript', 'Node.js', 'Express', 'Oracle and PL/SQL', 'Turborepo', 'OpenAPI and Orval', 'Vitest', 'Playwright'],
+    outcome: "A second organisation went live with the first organisation's code unchanged.",
+    context:
+      'Operators run their busiest days on a set of desktop Oracle Forms backed by PL/SQL. We are replacing them with a web app on the same Oracle database, and rolling it out to four organisations that each have their own rules.',
+    problem:
+      'Every organisation differs in its validation, scoring, statistics and reports. Copying screens per organisation would multiply the maintenance by four, and changing shared code risks breaking an organisation that is already in production on its busiest day.',
+    myRole:
+      'I built the registration screens and APIs and the finalize flow, and I now lead the onboarding of new organisations. The wider team owns the rest of the system.',
+    approach: [
+      'Treat the legacy code as the specification. I built a context library of the Forms XML, PL/SQL packages and DDL, and wrote down how each form behaves before rebuilding it.',
+      'Put every difference between organisations in configuration keyed by organisation. The finalize flow chooses its handlers by organisation, with each organisation\'s own validation, points, statistics and recalculations.',
+      'Make the finalize step one orchestrated transaction: mandatory checks, warnings, the follow-on updates and a final lock, aware of two disciplines with different rules.',
+      'Keep every change additive, so the organisation already live is never part of the diff.',
+      'Design for the operators: keyboard-first result entry, environment colour schemes that make production impossible to mistake for test, and records that survive a reload.',
+      'Generate frontend hooks from the OpenAPI contract with Orval, so the screens and the API cannot drift apart.',
+    ],
+    rejected: 'Copied screens per organisation, and if-else branches spread through shared code. Both would have made every change risky for organisations already live.',
+    result:
+      "A second organisation is onboarded with its own rules, protocol text and PDF reports, and the first organisation's code is unchanged.",
+    learned: [
+      'In a legacy port the old code is the specification. Writing its behaviour down first removed most of the rework.',
+    ],
+  },
+  {
+    slug: 'real-time-platform',
+    hue: 'realtime',
+    title: 'From hardware signals to live screens',
+    lede: 'Six and a half years on a real time platform: ingesting live signals, keeping operators in sync, and getting releases onto screens nobody can reach.',
+    period: '2020 to now',
+    role: 'Developer from the first production launch, later main maintainer. Built the public display app from scratch and owned it.',
+    stack: ['TypeScript', 'Node.js', 'Express', 'React', 'Redux Toolkit', 'Socket.IO', 'ws', 'RabbitMQ', 'MongoDB', 'PWA and Workbox', 'Prometheus', 'Grafana', 'Docker', 'Kubernetes'],
+    outcome: 'Live signals reach operators and a public display app within moments, and a monitoring risk was caught before it took production down.',
+    context:
+      'On-site hardware sends signals during live events. They have to be validated, published, shown to operators in real time, confirmed, and then shown to the public.',
+    problem:
+      'Real time state is hard to keep consistent across users: many early bugs were simply "user 2 does not see the update". On top of that, some clients run on machines and screens that nobody can reach to update by hand.',
+    myRole:
+      'I worked on the ingestion and the operator dashboard from the first launch and later maintained them. I built the public countdown display app from scratch and owned it.',
+    approach: [
+      'A Windows service reads the hardware stream (with STX and ETX framing), parses events and posts them to an API, with a simulator that replays a full event day so nobody needs the hardware to test.',
+      'An event API with one endpoint per event type, one topic per event on RabbitMQ, MongoDB with TTL, and a change subscription filtered by state.',
+      'The operator dashboard in React and Redux over Socket.IO, with role based access through Active Directory and session handling that reloads roles on each event.',
+      'The display app: a WebSocket service that consumes RabbitMQ topics with ping-pong keepalive and reconnect, and a React PWA with versioned service worker caching so new releases reach installed screens automatically.',
+      'Prometheus metrics and Grafana gauges across the services.',
+    ],
+    result:
+      'The platform has run from the first launch to today. The display app reached a Lighthouse accessibility score above 90, moved from Create React App to Vite on Node 24, and picks up releases on its own. I also found and fixed a metric with unbounded label cardinality that was pushing production Prometheus toward running out of memory.',
+    learned: [
+      'Timestamps, idempotent events and one source of truth matter more than transport speed.',
+      'Getting a release onto installed clients is its own feature. Without an update strategy, users stay on old versions for weeks.',
+      'Monitoring only helps if someone reads it.',
+    ],
+  },
+  {
+    slug: 'ai-delivery-workflow',
+    hue: 'agents',
+    title: 'A conductor and nine specialists',
+    lede: 'How I organise Claude Code as a team of agents, what it changed in my work, and what got harder.',
+    period: 'Late 2025 to now',
+    role: 'Designed it and use it every day',
+    stack: ['Claude Code', 'Subagents', 'Skills', 'Hooks', 'MCP', 'Headless sessions', 'Node.js'],
+    outcome: 'Merged pull requests went from 9.4 to 13.3 a month, as whole features instead of small fixes.',
+    context:
+      'I started using AI as a helper in the editor. Results were uneven, I gave the same corrections again and again, and a review in the same session tended to agree with its own choices.',
+    problem:
+      'The model was rarely the limit. The limit was what it knew before it started, and having nothing to stop it from doing something unsafe.',
+    myRole: 'A personal workflow that I designed, built and use on every ticket. Two pieces are now ready to share with the team.',
+    approach: [
+      'One conductor session talks to me, holds the decisions and routes narrow jobs to nine specialist subagents, each with its own model, effort level, tools and instructions.',
+      'Ticket tiers decide how much is delegated. A small fix uses one agent; a legacy port writes a reviewed behaviour spec before any code.',
+      'A short brief file per ticket carries the context between agents, so nothing depends on chat history.',
+      'Match the model to the cost of a mistake: a small model for lookups, a mid model for text and approved plans, the strongest only where a wrong call means rework. Cheap agents gather the inputs; strong agents think about them.',
+      'Hooks enforced by the harness block reading secrets, writing sensitive files and risky commands. Nothing is pushed without my approval.',
+      'A background watcher reviews pull requests in two fresh headless sessions in a separate clone, one for code and one for security. It writes a report and never posts.',
+    ],
+    result: 'Twelve months before against thirteen months with the workflow:',
+    resultTable: [
+      { measure: 'Merged pull requests a month', before: '9.4', after: '13.3' },
+      { measure: 'Median pull request size (lines)', before: '28', after: '192' },
+      { measure: 'Tickets resolved a month', before: '8.0', after: '12.3' },
+      { measure: 'Review threads per pull request', before: '1.1', after: '2.6' },
+    ],
+    learned: [
+      'Context beats prompts. The biggest gains came from what the agent knows before it starts.',
+      'A rule given twice becomes a file, so I never give it a third time.',
+      'Never let the author review itself.',
+    ],
+    differently: [
+      'I let pull requests grow too large for good review. Review is now the bottleneck, and splitting large plans into stacked pull requests is the next fix.',
+      'I did not measure which model does best at each task. Evals on past tickets come next.',
+      'I built a lot of personal setup before sharing any of it with the team.',
+    ],
+  },
 ];

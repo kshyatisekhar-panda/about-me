@@ -2,7 +2,7 @@
 // The browser ranks these with BM25 (see components/Search.astro).
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { slugify, featured, projects, openSource, experience, earlyExperience, education, skills, links, person } from '../data/profile';
+import { caseStudies, slugify, featured, projects, openSource, experience, earlyExperience, education, skills, links, person } from '../data/profile';
 
 interface Doc {
   section: string;
@@ -31,6 +31,22 @@ export const GET: APIRoute = async () => {
       url: `/work/${slugify(p.title)}`,
     });
   }
+
+  for (const c of caseStudies) {
+    docs.push({
+      section: 'Case studies',
+      title: c.title,
+      text: `${c.lede} ${c.context} ${c.problem} ${c.approach.join(' ')} ${c.result} ${c.learned.join(' ')} Built with ${c.stack.join(', ')}.`,
+      url: `/case-studies/${c.slug}`,
+    });
+  }
+
+  docs.push({
+    section: 'Now',
+    title: 'Now',
+    text: 'What I am learning and building this month: the Claude API, evals, an MCP server, and the Claude Certified Architect exam.',
+    url: '/now',
+  });
 
   for (const o of openSource) {
     docs.push({ section: 'Open source', title: o.title, text: `${o.description} ${o.status}.`, url: o.url });
