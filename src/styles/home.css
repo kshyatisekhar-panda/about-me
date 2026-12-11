@@ -532,15 +532,6 @@ a.h-card:hover {
   transform: translateX(4px);
 }
 
-.h-yearlog {
-  margin-top: 64px;
-}
-
-.h-yearlog .yearlog {
-  border-top: none;
-  padding-top: 0;
-}
-
 .h-earlier {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));

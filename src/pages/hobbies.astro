@@ -9,7 +9,6 @@ const grid = [
   { ...closingPhoto, wide: true },
 ];
 
-const placeCount = travel.reduce((n, c) => n + c.places.length, 0);
 ---
 
 <BaseLayout
@@ -72,30 +71,6 @@ const placeCount = travel.reduce((n, c) => n + c.places.length, 0);
             </figure>
           ))}
         </div>
-      </div>
-    </section>
-
-    <section class="block" id="places" aria-labelledby="places-title">
-      <div>
-        <h2 class="block-label" id="places-title">Places</h2>
-        <p class="block-note">Every trip I have a folder of photos for.</p>
-      </div>
-      <div>
-        <p class="places-total">
-          <span><strong>{travel.length}</strong> countries</span>
-          <span><strong>{placeCount}</strong> places</span>
-        </p>
-        <ul class="places">
-          {travel.map((c) => (
-            <li>
-              <span class="places-country">
-                {c.country}
-                {c.home && <em>home</em>}
-              </span>
-              <span class="places-list">{c.places.join(', ')}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
 

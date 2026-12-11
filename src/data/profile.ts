@@ -375,26 +375,11 @@ export const cricket = {
 // URL slug for a project title: "RAG from Scratch" -> "rag-from-scratch".
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-// Places, taken from the trip folders on my photo drive. Home countries are marked.
-export const travel: { country: string; home?: boolean; places: string[] }[] = [
-  { country: 'Sweden', home: true, places: ['Stockholm', 'Gothenburg', 'Malmö', 'Kiruna', 'Abisko', 'Björkliden', 'Jukkasjärvi', 'Swedish Lapland', 'Åre', 'Visby', 'Öland', 'Kalmar', 'Helsingborg', 'Norrköping', 'Sigtuna', 'Smögen', 'Lysekil'] },
-  { country: 'Norway', places: ['Oslo', 'Trolltunga', 'Trollstigen', 'Geiranger', 'Ålesund', 'Atlantic Road', 'Molde', 'Flåm', 'Gudvangen', 'Odda', 'Finse', 'Geilo', 'Lillehammer', 'Loen', 'Briksdal'] },
-  { country: 'India', home: true, places: ['Bhubaneswar', 'Cuttack', 'Puri', 'Balasore', 'Kolkata', 'Ahmedabad', 'Delhi', 'Banaras', 'Uttarakhand', 'Kerala'] },
-  { country: 'Spain', places: ['Barcelona', 'Montserrat', 'Madrid', 'Seville', 'Granada', 'Málaga'] },
-  { country: 'Belgium', places: ['Brussels', 'Bruges', 'Ghent', 'Liège'] },
-  { country: 'Germany', places: ['Berlin', 'Potsdam', 'Hamburg', 'Cologne'] },
-  { country: 'Netherlands', places: ['Amsterdam', 'Utrecht', 'Leiden', 'Zaanse Schans'] },
-  { country: 'Poland', places: ['Warsaw', 'Kraków', 'Oświęcim', 'Gdańsk'] },
-  { country: 'Slovenia', places: ['Ljubljana', 'Bled', 'Bohinj', 'Postojna'] },
-  { country: 'Lithuania', places: ['Vilnius', 'Trakai', 'Kaunas'] },
-  { country: 'UAE', places: ['Dubai', 'Abu Dhabi', 'Sharjah'] },
-  { country: 'Romania', places: ['Bucharest', 'Brașov'] },
-  { country: 'Czech Republic', places: ['Prague'] },
-  { country: 'Hungary', places: ['Budapest'] },
-  { country: 'Latvia', places: ['Riga'] },
-  { country: 'Denmark', places: [] },
-  { country: 'Finland', places: [] },
-];
+// Countries I have travelled in. Only the count is shown on the site.
+export const travel: { country: string }[] = [
+  'Sweden', 'Norway', 'India', 'Spain', 'Belgium', 'Germany', 'Netherlands', 'Poland', 'Slovenia',
+  'Lithuania', 'UAE', 'Romania', 'Czech Republic', 'Hungary', 'Latvia', 'Denmark', 'Finland',
+].map((country) => ({ country }));
 
 // Spoken languages, as listed on LinkedIn.
 export const languages = [

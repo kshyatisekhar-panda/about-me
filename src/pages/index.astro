@@ -3,7 +3,6 @@
 // projects, skills, writing, beyond code, contact. Every fact comes from data/profile.ts.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import YearLog from '../components/YearLog.astro';
 import {
   person,
   links,
@@ -246,10 +245,6 @@ const skillRows = skills.filter((row) => row.group !== 'Exploring');
             <span class="h-project-more">Read the case study <span aria-hidden="true">→</span></span>
           </a>
         ))}
-      </div>
-
-      <div class="h-yearlog">
-        <YearLog />
       </div>
 
       <h3 class="h-subhead">Earlier projects</h3>
