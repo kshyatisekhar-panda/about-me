@@ -152,6 +152,27 @@ export const skills = [
 // The current work, newest first. Shown in full on the homepage.
 export const featured = [
   {
+    title: 'Agent Rules Lint',
+    resumeLine: 'Linter for the instruction files coding agents read: finds leaked keys, broken imports, dead paths, missing scripts and contradicting rules. CLI, GitHub Action and Claude Code plugin.',
+    year: '2026',
+    context: 'Open source',
+    description:
+      'Coding agents follow the instruction files in a repository, and those files go stale without anyone noticing. This linter checks the files read by Claude Code, Codex, GitHub Copilot, Gemini CLI, Cursor, Windsurf and Cline for leaked keys, imports and paths that point at nothing, scripts that do not exist, the wrong package manager, files past what an agent reads, and rules that contradict each other across files. It runs as a CLI with no dependencies, as a GitHub Action, and as a Claude Code plugin that checks a file right after the agent edits it.',
+    tech: ['TypeScript', 'Node.js', 'Vitest', 'GitHub Actions', 'Claude Code'],
+    links: [{ label: 'Source', url: 'https://github.com/kshyatisekhar-panda/agent-rules-lint' }],
+    evidence: {
+      kind: 'terminal',
+      caption: 'Real output on the demo repository that ships with the tool.',
+      lines: [
+        { prompt: true, text: 'npx github:kshyatisekhar-panda/agent-rules-lint examples/messy-repo' },
+        { prompt: false, text: 'CLAUDE.md 17:17  error  Import @docs/conventions.md points at a missing file' },
+        { prompt: false, text: 'CLAUDE.md 8:1    warn   Uses npm, but the repo has pnpm-lock.yaml' },
+        { prompt: false, text: 'AGENTS.md 4:3    warn   "Never use vitest" conflicts with "Always use Vitest"' },
+        { prompt: false, text: '8 problems (1 error, 7 warnings). 3 instruction files checked.' },
+      ],
+    },
+  },
+  {
     title: 'RAG from Scratch',
     resumeLine: 'Hybrid BM25 and vector retrieval in about 750 lines of Python with no frameworks. Finds the right page in the top 10 for 37 of 38 eval questions.',
     year: '2026',
