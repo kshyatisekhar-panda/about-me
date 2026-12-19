@@ -312,8 +312,8 @@ export const projects = [
   {
     kind: 'AI',
     title: 'Sport Feed AI',
-    description: 'A sports news feed that pulls from free APIs and uses open source language models to summarise and analyse what is happening.',
-    tech: ['TypeScript', 'Node.js', 'LLMs'],
+    description: 'Answers sports questions only from live data, then checks every number in the answer against that data. A retrieval eval on invented clubs, so the model cannot answer from memory, took it from 6 to 18 of 20 questions it was never tuned on. Includes an agent mode where the model picks its own tools.',
+    tech: ['TypeScript', 'Node.js', 'Next.js', 'Tool calling', 'Vitest'],
     url: 'https://github.com/kshyatisekhar-panda/sport-feed-ai',
   },
   {
