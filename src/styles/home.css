@@ -924,7 +924,7 @@ a.h-card:hover {
 }
 
 /* Arctic Code Vault badge under the About numbers */
-.h-arctic {
+a.h-card.h-arctic {
   display: flex;
   gap: 14px;
   align-items: center;
@@ -941,7 +941,6 @@ a.h-card:hover {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  font-size: 1.3rem;
   color: #0e7490;
   background: color-mix(in srgb, #06b6d4 14%, transparent);
 }
