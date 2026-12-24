@@ -547,13 +547,11 @@ a.h-card:hover {
   color: var(--c, var(--red));
 }
 
-.h-project-more span {
-  display: inline-block;
-  transition: transform 0.2s;
-}
-
-.h-project:hover .h-project-more span {
-  transform: translateX(4px);
+.h-project:hover .h-project-more,
+.h-beyond-links a:hover,
+.h-beyond-photo:hover .h-beyond-photo-text em {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .h-earlier {
