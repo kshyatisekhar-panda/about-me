@@ -1,0 +1,106 @@
+---
+// What I am working on and learning this month. Updated monthly; the date says how fresh it is.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { links } from '../data/profile';
+
+const updated = 'December 2026';
+
+const now = [
+  {
+    label: 'Learning',
+    items: [
+      'Building my own AI applications with the Claude API, starting with the "Building with the Claude API" course.',
+      'How to test AI agents properly: scoring them on past tasks with known answers, and comparing models on each kind of task.',
+    ],
+  },
+  {
+    label: 'Building',
+    items: [
+      'An AI assistant that reads a task ticket, gathers the background it needs and drafts the acceptance criteria.',
+      'An MCP server, a standard way to give AI assistants access to tools and data, shown on made up sample data.',
+    ],
+  },
+  {
+    label: 'Preparing',
+    items: [
+      'The Claude Certified Architect Foundations exam, planned for around February 2027. One exam topic a week for eight weeks.',
+    ],
+  },
+  {
+    label: 'Sharing',
+    items: [
+      'Two parts of my AI workflow with my team: a self review step and an automatic pull request reviewer.',
+      'My notes, in public, as I go.',
+    ],
+  },
+];
+---
+
+<BaseLayout title="Now" current="now" description={`What Kshyatisekhar Panda is working on and learning right now. Updated ${updated}.`}>
+  <section class="page">
+    <div class="wrap now-wrap">
+      <p class="masthead-kicker">Updated {updated}</p>
+      <h1 class="page-title">Now</h1>
+      <p class="page-intro">
+        What I am working on and learning this month. My day job is building AI agents for web development. This
+        page is about what I am adding on top of it. See <a href="/case-studies/ai-delivery-workflow">how my AI workflow works</a>
+        for where it starts from.
+      </p>
+
+      <div class="now-list">
+        {now.map((group) => (
+          <section class="now-group" aria-label={group.label}>
+            <h2>{group.label}</h2>
+            <ul>
+              {group.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <p class="now-foot">
+        This is a <a href="https://nownownow.com/about" target="_blank" rel="noopener">now page</a>. Older updates
+        live in the <a href={`${links.github}/about-me/commits/main/src/pages/now.astro`} target="_blank" rel="noopener">history of this file</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .now-wrap {
+    max-width: 760px;
+  }
+
+  .now-list {
+    display: grid;
+    gap: 28px;
+  }
+
+  .now-group h2 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+  }
+
+  .now-group ul {
+    list-style: disc;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .now-group li {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  .now-foot {
+    margin-top: 48px;
+    font-size: 0.9rem;
+    color: var(--ink-3);
+  }
+</style>

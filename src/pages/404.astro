@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Not found" description="This page does not exist.">
+  <section class="page notfound">
+    <div class="wrap">
+      <p class="masthead-kicker">404</p>
+      <h1 class="page-title">Zero results.</h1>
+      <p class="page-intro">
+        Retrieval found nothing at this address. The page may have moved, or the link may be wrong.
+      </p>
+      <p class="intro-links">
+        <a href="/">Go to the homepage</a>
+        <button type="button" class="link-btn" data-open-search>Search this site <kbd>/</kbd></button>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

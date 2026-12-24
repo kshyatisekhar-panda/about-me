@@ -1,26 +1,383 @@
 ---
+// The homepage, in the section order of the original site: hero, about, experience,
+// projects, skills, writing, beyond code, contact. Every fact comes from data/profile.ts.
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Navbar from '../components/Navbar.astro';
-import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import Experience from '../components/Experience.astro';
-import Skills from '../components/Skills.astro';
-import Projects from '../components/Projects.astro';
-import BeyondCode from '../components/BeyondCode.astro';
-import TravelGallery from '../components/TravelGallery.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
+import {
+  person,
+  links,
+  experience,
+  earlyExperience,
+  education,
+  skills,
+  projects,
+  featured,
+  openSource,
+  yearLog,
+  travel,
+  photos,
+  slugify,
+  caseStudies,
+} from '../data/profile';
+import '../styles/home.css';
+
+const years = new Date().getFullYear() - person.careerStart;
+// My own public repositories on GitHub, forks not counted. Checked 30 Nov 2026.
+const publicRepos = 19;
+const releaseCount = yearLog.rows.filter((r) => !r.href).length;
+
+const highlights = [
+  { number: `${years}`, label: 'Years building software' },
+  { number: `${publicRepos}`, label: 'Open source repositories' },
+  { number: `${releaseCount}`, label: `Releases in ${yearLog.year}` },
+  { number: '3', label: 'Agent tools I use daily' },
+];
+
+// "New": whatever shipped most recently, straight from the timeline data.
+const releases = yearLog.rows.filter((r) => !r.href && !r.ongoing);
+const lastDay = releases.map((r) => r.end).sort().at(-1)!;
+const latest = releases.filter((r) => r.end === lastDay);
+
+const roles = experience.flatMap((employer, e) =>
+  employer.roles.map((role, i) => ({
+    ...role,
+    company: employer.company,
+    location: employer.location,
+    current: e === 0 && i === 0,
+  }))
+);
+
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+  .slice(0, 3);
+
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+const travelPhoto = photos.find((p) => p.src.includes('trolltunga')) ?? photos[0];
+const skillRows = skills.filter((row) => row.group !== 'Exploring');
 ---
 
-<BaseLayout title="Kshyatisekhar Panda — Full Stack Developer">
-  <Navbar />
-  <Hero />
-  <About />
-  <Experience />
-  <Skills />
-  <Projects />
-  <BeyondCode />
-  <TravelGallery />
-  <Contact />
-  <Footer />
+<BaseLayout>
+  <!-- Hero -->
+  <section class="h-hero" aria-labelledby="name">
+    <div class="h-hero-bg" aria-hidden="true"></div>
+
+    <div class="wrap h-hero-content">
+      <div class="h-hero-text">
+      <p class="h-hello">Hello, I'm</p>
+      <h1 id="name" class="h-name">Kshyatisekhar <span>Panda</span></h1>
+      <p class="h-role">
+        {person.title} <span aria-hidden="true">•</span> AI agents for web development
+        <span aria-hidden="true">•</span> Stockholm
+      </p>
+      <p class="h-sub">
+        {years} years building web applications. Since 2025 I build AI agents that help write and change web
+        apps, using Claude Code, Codex and GitHub Copilot.
+      </p>
+      <div class="h-cta">
+        <a class="btn btn-primary" href="#projects">View my work</a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        <a class="btn btn-ghost" href="/resume">Résumé</a>
+      </div>
+      <p class="h-latest">
+        <span class="h-pill">New</span>
+        {latest.map((r, i) => (
+          <>
+            {i > 0 && ' and '}
+            <a href={`/work/${r.id}`}>{r.label} {r.detail}</a>
+          </>
+        ))}
+      </p>
+      <div class="h-social">
+        <a href={links.github} target="_blank" rel="noopener" aria-label="GitHub">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.020-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+        <a href={links.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href={links.youtube} target="_blank" rel="noopener" aria-label="YouTube">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+      </div>
+      </div>
+      <figure class="h-portrait">
+        <img class="h-portrait-light" src="/photos/portrait.jpg" alt="Kshyatisekhar Panda" width="810" height="941" decoding="async" fetchpriority="high" />
+        <img class="h-portrait-dark" src="/photos/portrait-dark.jpg" alt="Kshyatisekhar Panda" width="810" height="941" decoding="async" loading="lazy" />
+      </figure>
+    </div>
+    <a class="h-scroll" href="#about" aria-label="Scroll to About me"><span>Scroll</span><i></i></a>
+  </section>
+
+  <!-- About -->
+  <section class="h-section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 class="h-title" id="about-title">About me</h2>
+      <div class="h-about">
+        <div class="h-about-text">
+          <p class="h-lead">
+            I'm a software developer with <strong>{years} years</strong> of building web applications, and I love
+            turning an idea into something fast, clear and genuinely useful.
+          </p>
+          <p>
+            I work across the whole stack: <strong>React</strong> and <strong>TypeScript</strong> on the front,
+            <strong>Node.js</strong> behind it, and cloud setups on <strong>Google Cloud</strong> and
+            <strong>AWS</strong>. I started as a trainee in Ahmedabad in 2018 and have been in Stockholm since 2022.
+            Six and a half of those years went into one large <strong>real time system</strong>: live data from
+            hardware on site, live dashboards, a desktop upload app and data feeds for partners.
+          </p>
+          <p>
+            Since 2025 my full time work has been <strong>building AI agents for web development</strong>. I use
+            Claude Code, Codex and GitHub Copilot, and build what sits on top of them: agents that build and change
+            web apps, instructions that teach them how our projects work, and a coordinator that runs them together.
+          </p>
+          <p>
+            In my own time I build AI tools such as document search, tool integrations and safety layers for AI
+            requests. I test every one of them, so I know it really works.
+          </p>
+        </div>
+        <div>
+          <div class="h-stats">
+            {highlights.map((h) => (
+              <div class="h-card h-stat">
+                <span class="h-stat-num">{h.number}</span>
+                <span class="h-stat-label">{h.label}</span>
+              </div>
+            ))}
+          </div>
+          <a class="h-card h-arctic" href={`${links.github}?tab=achievements`} target="_blank" rel="noopener">
+            <span class="h-arctic-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 7l14.2 10M19.1 7 4.9 17M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.3 10.2l3.4-.9-.9-3.4M20.7 13.8l-3.4.9.9 3.4M5.8 18.1l.9-3.4-3.4-.9M18.2 5.9l-.9 3.4 3.4.9"/></svg></span>
+            <span>
+              <strong>GitHub Arctic Code Vault Contributor</strong>
+              <span>My code from 2020 is archived in GitHub's vault in Svalbard, built to last 1,000 years.</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="h-section h-alt" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <h2 class="h-title" id="exp-title">Experience</h2>
+      <p class="h-subtitle">{years}+ years across India and Sweden, from trainee to senior analyst programmer. The bigger pieces are written up as <a href="#case-studies">case studies</a>.</p>
+
+      <ol class="h-timeline">
+        {roles.map((role) => (
+          <li class:list={{ 'is-current': role.current }}>
+            <div class="h-tl-head">
+              <h3>{role.title}</h3>
+              {role.current && <span class="h-badge">Current</span>}
+            </div>
+            <p class="h-tl-company">{role.company}</p>
+            <p class="h-tl-meta">{role.period} · {role.location}</p>
+            {role.summary && <p class="h-tl-desc">{role.summary}</p>}
+            {role.highlights && (
+              <ul class="h-tl-list">
+                {role.highlights.map((h) => <li>{h}</li>)}
+              </ul>
+            )}
+            {role.skills.length > 0 && (
+              <ul class="h-chips">
+                {role.skills.map((s) => <li>{s}</li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <div class="h-exp-foot">
+        <div>
+          <h3 class="h-subhead">Early career</h3>
+          <ol class="h-timeline h-timeline-compact">
+            {earlyExperience.map((item) => (
+              <li>
+                <div class="h-tl-head"><h3>{item.title}</h3></div>
+                <p class="h-tl-company">{item.company}</p>
+                <p class="h-tl-meta">{item.period}</p>
+                <p class="h-tl-desc">{item.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div>
+          <h3 class="h-subhead">Education</h3>
+          <div class="h-card h-edu">
+            <p class="h-edu-school">{education.school}</p>
+            <p>{education.degree}</p>
+            <p class="h-tl-meta">{education.location} · {education.period}</p>
+          </div>
+          <a class="btn btn-ghost h-resume-btn" href="/resume">Full résumé</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case studies from the day job -->
+  <section class="h-section" id="case-studies" aria-labelledby="cs-title">
+    <div class="wrap">
+      <h2 class="h-title" id="cs-title">Case studies</h2>
+      <p class="h-subtitle">The bigger pieces of my day job, told without names: the problem, what I did, and what I learned.</p>
+      <div class="h-cases">
+        {caseStudies.map((s) => (
+          <a class={`h-card h-project hue-${s.hue}`} href={`/case-studies/${s.slug}`}>
+            <span class="h-project-kicker">{s.period}</span>
+            <h3>{s.title}</h3>
+            <p>{s.outcome}</p>
+            <span class="h-project-more">Read the case study</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="h-section h-alt" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 class="h-title" id="projects-title">Projects</h2>
+      <p class="h-subtitle">What I built on my own time this year. Each one has its own page with the evidence.</p>
+
+      <div class="h-projects">
+        {featured.map((p) => (
+          <a class={`h-card h-project hue-${slugify(p.title)}`} href={`/work/${slugify(p.title)}`}>
+            <span class="h-project-kicker">{p.context}</span>
+            <h3>{p.title}</h3>
+            <p>{p.resumeLine}</p>
+            <ul class="h-chips">
+              {p.tech.slice(0, 4).map((t) => <li>{t}</li>)}
+            </ul>
+            <span class="h-project-more">Read the case study</span>
+          </a>
+        ))}
+      </div>
+
+      <h3 class="h-subhead">Earlier projects</h3>
+      <div class="h-earlier">
+        {projects.map((p) => (
+          <a class="h-card h-earlier-card" href={p.url} target="_blank" rel="noopener">
+            <span class="h-project-kicker">{p.kind}</span>
+            <strong>{p.title}</strong>
+            <span>{p.description}</span>
+          </a>
+        ))}
+      </div>
+
+      <p class="h-oss">
+        <span class="h-pill">Open source</span>
+        {openSource.map((item) => (
+          <span>
+            <a href={item.url} target="_blank" rel="noopener">{item.title}</a>: strict UTF-8 decoding in
+            <code>response.json()</code>, {item.status.toLowerCase()}.
+          </span>
+        ))}
+      </p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="h-section" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <h2 class="h-title" id="skills-title">Skills and technologies</h2>
+      <div class="h-skills">
+        {skillRows.map((row) => (
+          <div class="h-card h-skill">
+            <h3>{row.group}</h3>
+            <ul>
+              {row.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Writing -->
+  <section class="h-section h-alt" id="writing" aria-labelledby="writing-title">
+    <div class="wrap">
+      <h2 class="h-title" id="writing-title">Writing</h2>
+      <p class="h-subtitle">Notes from building things. Also on <a href={links.devto} target="_blank" rel="noopener">dev.to</a>.</p>
+      <div class="h-posts">
+        {posts.map((post) => (
+          <a class="h-card h-post" href={`/blog/${post.id}`}>
+            <span class="h-tl-meta">{formatDate(post.data.date)}</span>
+            <h3>{post.data.title}</h3>
+            <p>{post.data.description}</p>
+          </a>
+        ))}
+      </div>
+      <a class="btn btn-ghost" href="/blog">All posts</a>
+    </div>
+  </section>
+
+  <!-- Beyond code -->
+  <section class="h-section" id="beyond-code" aria-labelledby="beyond-title">
+    <div class="wrap">
+      <h2 class="h-title" id="beyond-title">Beyond code</h2>
+      <p class="h-subtitle">Life isn't only semicolons and deployments.</p>
+      <div class="h-beyond">
+        <div class="h-card h-beyond-card">
+          <span class="h-beyond-icon" aria-hidden="true">🏏</span>
+          <h3>Cricket</h3>
+          <p>All rounder in the Swedish Cricket Federation, most weekends of the season.</p>
+          <div class="h-beyond-links">
+            <a href={links.cricket} target="_blank" rel="noopener">Player profile</a>
+            <a href={links.instagram} target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+        <a class="h-card h-beyond-photo" href="/hobbies">
+          <img src={travelPhoto.src} alt={travelPhoto.alt} loading="lazy" decoding="async" />
+          <span class="h-beyond-photo-text">
+            <strong>Travel</strong>
+            <span>{travel.length} countries so far, from the Arctic in Kiruna to the fjords of Norway.</span>
+            <em>See the photographs</em>
+          </span>
+        </a>
+        <div class="h-card h-beyond-card">
+          <span class="h-beyond-icon" aria-hidden="true">🎥</span>
+          <h3>Videos</h3>
+          <p>Travel films I shoot and edit myself, from Lapland to the Norwegian coast.</p>
+          <div class="h-beyond-links">
+            <a href={links.youtube} target="_blank" rel="noopener">YouTube</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="h-section h-alt" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="h-contact">
+        <h2 id="contact-title">Let's build something.</h2>
+        <p>Questions about agents, a role, or one of the projects? My inbox is open.</p>
+        <div class="h-contact-row">
+          <a class="btn btn-light" href={`mailto:${person.email}`}>{person.email}</a>
+          <button type="button" class="btn btn-outline-light" data-copy={person.email} aria-live="polite">Copy</button>
+        </div>
+        <div class="h-contact-links">
+          <a href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+          <a href={links.github} target="_blank" rel="noopener">GitHub</a>
+          <a href={links.devto} target="_blank" rel="noopener">dev.to</a>
+          <a href="/resume">Résumé</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        btn.textContent = 'Copied';
+      } catch {
+        btn.textContent = 'Press Ctrl+C';
+      }
+      setTimeout(() => (btn.textContent = 'Copy'), 1800);
+    })
+  );
+
+</script>

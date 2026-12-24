@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to this site. Versions follow [semantic versioning](https://semver.org).
+
+## 2.0.0 (2026-12-25)
+
+The second version of the portfolio, rebuilt for recruiters: clear writing, real evidence for every project, and a professional look in light and dark mode.
+
+### Added
+
+- A studio headshot beside my name, with its own version for light and dark mode.
+- A light and dark mode switch in the header. The site remembers the choice and follows the system setting until one is made.
+- One page per project, each with real evidence: test results, terminal output, screenshots or a request flow.
+- Three case studies from my day job, told without employer or client names.
+- A full résumé page with a downloadable PDF.
+- A Now page with what I am learning and building this month.
+- A Hobbies page with cricket, travel (17 countries so far) and my own photographs.
+- Search across the whole site. Press `/` to open it.
+- The GitHub Arctic Code Vault Contributor badge.
+
+### Changed
+
+- Every description rewritten in plain language, so it reads clearly without a technical background.
+- Job titles and role highlights now match my CV and LinkedIn.
+- Links read as plain text and underline on hover.
+- The README describes the site as it is now.
+
+### Removed
+
+- The background video on the homepage.
+- A blog post about how the site was built. It is hidden on the site but kept in the repository.

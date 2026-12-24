@@ -1,0 +1,72 @@
+---
+// One page per featured project: the full story and its evidence.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Evidence from '../../components/Evidence.astro';
+import { featured, yearLog, slugify } from '../../data/profile';
+
+export function getStaticPaths() {
+  return featured.map((project, i) => ({
+    params: { slug: slugify(project.title) },
+    props: { index: i },
+  }));
+}
+
+const { index } = Astro.props;
+const project = featured[index];
+const prev = featured[(index - 1 + featured.length) % featured.length];
+const next = featured[(index + 1) % featured.length];
+
+const row = yearLog.rows.find((r) => r.id === slugify(project.title));
+const fmt = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const when = row ? (row.start === row.end ? fmt(row.start) : `${fmt(row.start)} to ${fmt(row.end)}`) : project.year;
+---
+
+<BaseLayout title={project.title} description={project.resumeLine} current="projects">
+  <article class={`case hue-${slugify(project.title)}`}>
+    <div class="case-band">
+      <div class="wrap">
+        <a class="article-back" href="/#projects">All projects</a>
+
+        <header class="case-head">
+          <p class="masthead-kicker">{project.context}</p>
+          <h1 class="case-title">{project.title}</h1>
+          <p class="case-lede">{project.resumeLine}</p>
+        </header>
+      </div>
+    </div>
+
+    <div class="wrap">
+
+      <dl class="case-facts">
+        <div><dt>When</dt><dd>{when}</dd></div>
+        {row && <div><dt>Release</dt><dd>{row.detail}</dd></div>}
+        <div><dt>Built with</dt><dd>{project.tech.join(', ')}</dd></div>
+        <div>
+          <dt>Links</dt>
+          <dd>
+            {project.links.map((link) => (
+              <a href={link.url} target="_blank" rel="noopener">{link.label}</a>
+            ))}
+          </dd>
+        </div>
+      </dl>
+
+      <div class="case-body">
+        <p>{project.description}</p>
+        {project.evidence && <Evidence e={project.evidence} />}
+      </div>
+
+      <nav class="case-nav" aria-label="More projects">
+        <a href={`/work/${slugify(prev.title)}`} class={`hue-${slugify(prev.title)}`}>
+          <span>Previous</span>
+          <strong>{prev.title}</strong>
+        </a>
+        <a href={`/work/${slugify(next.title)}`} class={`case-next hue-${slugify(next.title)}`}>
+          <span>Next</span>
+          <strong>{next.title}</strong>
+        </a>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>

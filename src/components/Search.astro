@@ -1,0 +1,238 @@
+---
+// "Ask this site": BM25 keyword search over every project, role, post and skill,
+// ranked in the visitor's browser. Same scoring idea as rag-from-scratch.
+import { links } from '../data/profile';
+
+const suggestions = ['RAG', 'hackathon', 'Kubernetes', 'MCP', 'TypeScript', 'cricket'];
+---
+
+<dialog class="ask" id="ask" aria-labelledby="ask-label">
+  <form method="dialog" class="ask-form" role="search">
+    <label id="ask-label" for="ask-input" class="ask-label">Search this site</label>
+    <div class="ask-field">
+      <span class="ask-prompt" aria-hidden="true">&gt;</span>
+      <input
+        id="ask-input"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Try “retrieval”, “Kong” or “Stockholm”"
+      />
+      <button class="ask-close" value="close" aria-label="Close search">esc</button>
+    </div>
+  </form>
+
+  <div class="ask-body">
+    <p class="ask-status" id="ask-status" aria-live="polite"></p>
+    <ol class="ask-results" id="ask-results"></ol>
+    <div class="ask-empty" id="ask-empty">
+      <p>Try one of these:</p>
+      <ul>
+        {suggestions.map((s) => (
+          <li><button type="button" data-suggest={s}>{s}</button></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <p class="ask-foot">
+    Ranked with BM25 in your browser, the same keyword scorer as my
+    <a href={`${links.github}/rag-from-scratch`} target="_blank" rel="noopener">RAG from Scratch</a> project.
+    Nothing you type leaves this page.
+  </p>
+</dialog>
+
+<script>
+  type Doc = { section: string; title: string; text: string; url: string };
+
+  const STOP = new Set(
+    'a an and are as at be by for from has have i in is it its my of on or so that the this to was were what when where which who with you your how do does can me about'.split(' ')
+  );
+
+  const tokenize = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[̀-ͯ]/g, '')
+      .split(/[^a-z0-9.+#]+/)
+      .map((t) => t.replace(/^[.]+|[.]+$/g, ''))
+      .map((t) => (t.length > 4 && t.endsWith('s') && !t.endsWith('ss') ? t.slice(0, -1) : t))
+      .filter((t) => t.length > 1 && !STOP.has(t));
+
+  const escapeHtml = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  class BM25 {
+    k1 = 1.4;
+    b = 0.75;
+    docs: Doc[];
+    tf: Map<string, number>[] = [];
+    len: number[] = [];
+    df = new Map<string, number>();
+    avg = 0;
+
+    constructor(docs: Doc[]) {
+      this.docs = docs;
+      for (const d of docs) {
+        // Titles count twice: a match there matters more than one in body text.
+        const toks = [...tokenize(d.title), ...tokenize(d.title), ...tokenize(d.section), ...tokenize(d.text)];
+        const counts = new Map<string, number>();
+        for (const t of toks) counts.set(t, (counts.get(t) ?? 0) + 1);
+        for (const t of counts.keys()) this.df.set(t, (this.df.get(t) ?? 0) + 1);
+        this.tf.push(counts);
+        this.len.push(toks.length);
+      }
+      this.avg = this.len.reduce((a, b) => a + b, 0) / Math.max(1, docs.length);
+    }
+
+    idf(t: string) {
+      const n = this.df.get(t) ?? 0;
+      return Math.log(1 + (this.docs.length - n + 0.5) / (n + 0.5));
+    }
+
+    search(query: string, k = 6) {
+      const terms = [...new Set(tokenize(query))];
+      if (!terms.length) return { terms, hits: [] as { doc: Doc; score: number }[] };
+      const hits = this.docs
+        .map((doc, i) => {
+          let score = 0;
+          for (const t of terms) {
+            let f = this.tf[i].get(t) ?? 0;
+            // Prefix match for the word still being typed, at half weight.
+            if (!f && t.length >= 3) {
+              for (const [term, c] of this.tf[i]) if (term.startsWith(t)) f += c * 0.5;
+            }
+            if (!f) continue;
+            const norm = f + this.k1 * (1 - this.b + (this.b * this.len[i]) / this.avg);
+            score += this.idf(t) * ((f * (this.k1 + 1)) / norm);
+          }
+          return { doc, score };
+        })
+        .filter((h) => h.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, k);
+      return { terms, hits };
+    }
+  }
+
+  const snippet = (text: string, terms: string[]) => {
+    // Split at a full stop followed by a space, so "Node.js" stays whole.
+    const sentences = text.match(/.+?(?:[.!?](?=\s|$)|$)/g) ?? [text];
+    const matches = (s: string) => terms.some((t) => tokenize(s).some((w) => w.startsWith(t)));
+    let best = sentences.find(matches) ?? sentences[0];
+    best = best.trim();
+    if (best.length > 200) best = best.slice(0, 197).replace(/\s\S*$/, '') + '…';
+    let html = escapeHtml(best);
+    for (const t of terms) {
+      const safe = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      html = html.replace(new RegExp(`\\b(${safe}[\\w]*)`, 'gi'), '<mark>$1</mark>');
+    }
+    return html;
+  };
+
+  const dialog = document.getElementById('ask') as HTMLDialogElement | null;
+  const input = document.getElementById('ask-input') as HTMLInputElement | null;
+  const list = document.getElementById('ask-results');
+  const status = document.getElementById('ask-status');
+  const empty = document.getElementById('ask-empty');
+
+  let index: BM25 | null = null;
+  let loading: Promise<void> | null = null;
+
+  const load = () =>
+    (loading ??= fetch('/search-index.json')
+      .then((r) => r.json())
+      .then((data: { docs: Doc[] }) => {
+        index = new BM25(data.docs);
+      })
+      .catch(() => {
+        if (status) status.textContent = 'Search is unavailable right now.';
+      }));
+
+  const render = () => {
+    if (!input || !list || !status || !empty) return;
+    const q = input.value.trim();
+    if (!q || !index) {
+      list.innerHTML = '';
+      status.textContent = '';
+      empty.hidden = false;
+      return;
+    }
+    const started = performance.now();
+    const { terms, hits } = index.search(q);
+    const ms = performance.now() - started;
+    empty.hidden = hits.length > 0;
+    status.textContent = hits.length
+      ? `${hits.length} result${hits.length === 1 ? '' : 's'} from ${index.docs.length} documents in ${ms < 1 ? '<1' : ms.toFixed(1)} ms`
+      : `Nothing for “${q}”.`;
+    list.innerHTML = hits
+      .map(
+        (h, i) => `
+        <li>
+          <a href="${escapeHtml(h.doc.url)}" ${h.doc.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>
+            <span class="ask-rank">[${i + 1}]</span>
+            <span class="ask-hit">
+              <span class="ask-meta">${escapeHtml(h.doc.section)} <span aria-hidden="true">·</span> score ${h.score.toFixed(2)}</span>
+              <span class="ask-title">${escapeHtml(h.doc.title)}</span>
+              <span class="ask-snippet">${snippet(h.doc.text, terms)}</span>
+            </span>
+          </a>
+        </li>`
+      )
+      .join('');
+  };
+
+  const open = async () => {
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    input?.focus();
+    input?.select();
+    await load();
+    render();
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-open-search]').forEach((el) =>
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      open();
+    })
+  );
+
+  document.addEventListener('keydown', (e) => {
+    const target = e.target;
+    const typing = target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]');
+    if ((e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) {
+      e.preventDefault();
+      open();
+    }
+  });
+
+  input?.addEventListener('input', render);
+
+  input?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const first = list?.querySelector('a') as HTMLAnchorElement | null;
+      if (first) {
+        e.preventDefault();
+        first.click();
+      }
+    }
+  });
+
+  empty?.querySelectorAll<HTMLButtonElement>('[data-suggest]').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (!input) return;
+      input.value = b.dataset.suggest ?? '';
+      input.focus();
+      render();
+    })
+  );
+
+  // Close on backdrop click, and after following a link on the same page.
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  list?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) dialog?.close();
+  });
+</script>

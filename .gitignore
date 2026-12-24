@@ -23,9 +23,6 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# claude local settings
-.claude/settings.local.json
-
 # original media files (optimized versions in public/)
 originals/
 *.dng

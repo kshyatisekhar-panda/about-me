@@ -3,7 +3,7 @@ title: "Building My Portfolio with AI as a Pair Programmer"
 description: "I built my entire portfolio site using Claude Code as a pair programmer. Here's what actually happened, what surprised me, and what I'd do differently."
 date: "2026-04-07"
 tags: ["ai", "claude", "astro", "developer-experience"]
-draft: false
+draft: true
 devtoUrl: "https://dev.to/kshyatisekhar_panda_a6076/building-my-portfolio-with-ai-as-a-pair-programmer-3hmd"
 ---
 
