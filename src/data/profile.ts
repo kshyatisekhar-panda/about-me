@@ -83,6 +83,7 @@ export const experience: Employer[] = [
       {
         title: 'Analyst Programmer',
         period: 'Feb 2021 to Aug 2022',
+        summary: 'Fast tracked in February 2021: promoted from Software Engineer to Senior Software Engineer, and to Analyst Programmer the same month, for meeting every one of my key result areas (KRAs).',
         highlights: [
           'A live dashboard in React that follows many events at the same time.',
           'Sign in and user permissions connected to the company user directory (LDAP).',
@@ -90,11 +91,6 @@ export const experience: Employer[] = [
           'A social media monitoring app that collects public mentions of brands and products and runs sentiment analysis on them.',
         ],
         skills: ['React', 'Redux', 'TypeScript', 'Node.js', 'MongoDB', 'PostgreSQL', 'Vue.js', 'AWS', 'LDAP'],
-      },
-      {
-        title: 'Senior Software Engineer',
-        period: 'Feb 2021',
-        skills: [],
       },
       {
         title: 'Software Engineer',

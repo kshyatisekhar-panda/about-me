@@ -2184,6 +2184,11 @@ html {
     padding: 1px 0;
   }
 
+  /* Short roles stay in one piece, so a title never sits alone at the foot of a page */
+  .resume-roles > li:not(:has(.resume-highlights li:nth-child(4))) {
+    break-inside: avoid;
+  }
+
   .resume-section {
     padding: 6px 0 !important;
     gap: 4px !important;
