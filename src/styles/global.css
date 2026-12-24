@@ -23,19 +23,19 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0b0b12;
-    --paper-2: #13131d;
-    --ink: #e6e6ef;
-    --ink-2: #b3b3c6;
-    --ink-3: #8e8ea6;
-    --rule: #262636;
-    --red: #8b83ff;
-    --red-ink: #a9a3ff;
-    color-scheme: dark;
-  }
+/* Dark theme, set on <html> by the theme script */
+:root[data-theme='dark'] {
+  --paper: #0b0b12;
+  --paper-2: #13131d;
+  --ink: #e6e6ef;
+  --ink-2: #b3b3c6;
+  --ink-3: #8e8ea6;
+  --rule: #262636;
+  --red: #8b83ff;
+  --red-ink: #a9a3ff;
+  color-scheme: dark;
 }
+
 
 *,
 *::before,
@@ -138,6 +138,7 @@ a:hover {
 
 .site-nav ul {
   display: flex;
+  align-items: center;
   gap: 24px;
   font-size: 0.95rem;
 }
@@ -174,6 +175,36 @@ a:hover {
 
 .search-btn:hover {
   color: var(--ink);
+}
+
+/* Light and dark switch: shows the moon in light mode, the sun in dark mode */
+.theme-btn {
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink-2);
+  align-self: center;
+}
+
+.theme-btn:hover {
+  color: var(--ink);
+}
+
+.theme-btn svg {
+  display: block;
+}
+
+.theme-sun,
+[data-theme='dark'] .theme-moon {
+  display: none !important;
+}
+
+[data-theme='dark'] .theme-sun {
+  display: block !important;
 }
 
 .link-btn {
@@ -958,12 +989,12 @@ kbd {
   overflow-x: auto;
 }
 
-@media (prefers-color-scheme: dark) {
-  .ev-term {
-    background: #1d1d1c;
-    box-shadow: inset 0 0 0 1px var(--rule);
-  }
+/* Dark theme, set on <html> by the theme script */
+[data-theme='dark'] .ev-term {
+  background: #1d1d1c;
+  box-shadow: inset 0 0 0 1px var(--rule);
 }
+
 
 .ev-prompt {
   color: #e38672;
@@ -1641,13 +1672,13 @@ kbd {
 .hue-ai-governance-gateway { --c: #8c2f5a; --band: #8c2f5a; }
 .hue-component-sourcing-compass { --c: #0e6a73; --band: #0e6a73; }
 
-@media (prefers-color-scheme: dark) {
-  .hue-rag-from-scratch { --c: #8bb0ea; }
-  .hue-claude-seo-kit { --c: #84c7a3; }
-  .hue-fikarutten { --c: #e6a56e; }
-  .hue-ai-governance-gateway { --c: #e693b9; }
-  .hue-component-sourcing-compass { --c: #72c7ce; }
-}
+/* Dark theme, set on <html> by the theme script */
+[data-theme='dark'] .hue-rag-from-scratch { --c: #8bb0ea; }
+[data-theme='dark'] .hue-claude-seo-kit { --c: #84c7a3; }
+[data-theme='dark'] .hue-fikarutten { --c: #e6a56e; }
+[data-theme='dark'] .hue-ai-governance-gateway { --c: #e693b9; }
+[data-theme='dark'] .hue-component-sourcing-compass { --c: #72c7ce; }
+
 
 .masthead h1 .dot {
   color: var(--red);
@@ -2199,11 +2230,11 @@ html {
 .hue-realtime { --c: #0369a1; --band: #075985; }
 .hue-agents { --c: #b45309; --band: #92400e; }
 
-@media (prefers-color-scheme: dark) {
-  .hue-legacy { --c: #c4b5fd; }
-  .hue-realtime { --c: #7dd3fc; }
-  .hue-agents { --c: #fcd34d; }
-}
+/* Dark theme, set on <html> by the theme script */
+[data-theme='dark'] .hue-legacy { --c: #c4b5fd; }
+[data-theme='dark'] .hue-realtime { --c: #7dd3fc; }
+[data-theme='dark'] .hue-agents { --c: #fcd34d; }
+
 
 /* Case study body: headed sections in a readable column */
 .cs-body h2 {

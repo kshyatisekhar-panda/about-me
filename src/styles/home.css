@@ -135,6 +135,16 @@
   object-position: 50% 22%;
 }
 
+/* One photo per theme: grey studio in light mode, charcoal in dark mode */
+.h-portrait .h-portrait-dark,
+[data-theme='dark'] .h-portrait .h-portrait-light {
+  display: none;
+}
+
+[data-theme='dark'] .h-portrait .h-portrait-dark {
+  display: block;
+}
+
 .h-hello {
   font-family: var(--mono);
   font-size: 0.9rem;
@@ -293,11 +303,11 @@
   background: color-mix(in srgb, var(--paper) 85%, #fff);
 }
 
-@media (prefers-color-scheme: dark) {
-  .h-alt .h-card {
-    background: var(--paper);
-  }
+/* Dark theme, set on <html> by the theme script */
+[data-theme='dark'] .h-alt .h-card {
+  background: var(--paper);
 }
+
 
 a.h-card {
   display: block;
@@ -443,9 +453,9 @@ a.h-card:hover {
   color: #059669;
 }
 
-@media (prefers-color-scheme: dark) {
-  .h-badge { color: #34d399; }
-}
+/* Dark theme, set on <html> by the theme script */
+[data-theme='dark'] .h-badge { color: #34d399; }
+
 
 .h-tl-company {
   color: var(--red);
@@ -949,11 +959,11 @@ a.h-card:hover {
   line-height: 1.45;
 }
 
-@media (prefers-color-scheme: dark) {
-  .h-arctic-icon {
-    color: #67e8f9;
-  }
+/* Dark theme, set on <html> by the theme script */
+[data-theme='dark'] .h-arctic-icon {
+  color: #67e8f9;
 }
+
 
 /* Case studies: three equal cards */
 .h-cases {

@@ -45,6 +45,20 @@ const personLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Pick the theme before the page paints, so there is no flash of the wrong one.
+      // A choice made with the header button wins; otherwise follow the system setting.
+      (() => {
+        let saved = null;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        const dark = matchMedia('(prefers-color-scheme: dark)');
+        const pick = () => (saved === 'light' || saved === 'dark' ? saved : dark.matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = pick();
+        dark.addEventListener('change', () => {
+          if (saved !== 'light' && saved !== 'dark') document.documentElement.dataset.theme = pick();
+        });
+      })();
+    </script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={person.name} />
@@ -55,8 +69,11 @@ const personLd = {
     <meta property="og:image" content={ogImage} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#f8f8fc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0b12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8f8fc" />
+    <script is:inline>
+      document.querySelector('meta[name="theme-color"]').content =
+        document.documentElement.dataset.theme === 'dark' ? '#0b0b12' : '#f8f8fc';
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
