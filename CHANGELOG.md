@@ -2,6 +2,19 @@
 
 All notable changes to this site. Versions follow [semantic versioning](https://semver.org).
 
+## 2.1.0 (2026-12-25)
+
+The résumé PDF now matches the site.
+
+### Added
+
+- My 2021 fast track promotion: Software Engineer to Senior Software Engineer, then Analyst Programmer in the same month, for meeting every key result area. It replaces an empty one month entry.
+
+### Fixed
+
+- The downloadable résumé PDF had the old wording. It is regenerated with the plain language version of the site.
+- When printed, short roles stay in one piece, so a job title never sits alone at the bottom of a page.
+
 ## 2.0.0 (2026-12-25)
 
 The second version of the portfolio, rebuilt for recruiters: clear writing, real evidence for every project, and a professional look in light and dark mode.
