@@ -196,6 +196,8 @@ a:hover {
 
 .theme-btn svg {
   display: block;
+  /* Optical alignment: line up with the middle of the menu letters, not the line box */
+  transform: translateY(3px);
 }
 
 .theme-sun,
