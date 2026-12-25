@@ -38,6 +38,14 @@ const personLd = {
   knowsAbout: ['Retrieval augmented generation', 'Model Context Protocol', 'LLM gateways', 'TypeScript', 'React', 'Node.js', 'Kubernetes'],
   sameAs: [links.github, links.linkedin, links.devto, links.youtube],
 };
+
+// Gives the site its own name in search results, instead of the host's name.
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: person.name,
+  url: Astro.site?.href,
+};
 ---
 
 <!doctype html>
@@ -63,6 +71,7 @@ const personLd = {
     <meta name="description" content={description} />
     <meta name="author" content={person.name} />
     {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:site_name" content={person.name} />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -83,6 +92,7 @@ const personLd = {
     />
     <link rel="sitemap" href="/sitemap.xml" />
     {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(personLd)} />}
+    {Astro.url.pathname === '/' && <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />}
     <slot name="head" />
   </head>
   <body>
