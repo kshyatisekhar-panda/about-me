@@ -109,7 +109,7 @@ export const GET: APIRoute = async () => {
     {
       section: 'Outside work',
       title: 'Photography and travel',
-      text: '17 countries: Sweden, Norway, India, Spain, Belgium, Germany, the Netherlands, Poland, Slovenia, Lithuania, the UAE, Romania, Czech Republic, Hungary, Latvia, Denmark and Finland. Photographs from Trolltunga, Lake Bled, Prague, Budapest, Seville, Bruges, Uttarakhand, Abisko and the UAE desert. Travel videos on YouTube.',
+      text: 'Exploring the world whenever I can, and seeing the different sides of life. Photographs from Trolltunga, Lake Bled, Prague, Budapest, Seville, Bruges, Uttarakhand, Abisko and the UAE desert. Travel videos on YouTube.',
       url: '/hobbies',
     },
     {
