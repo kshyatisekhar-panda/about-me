@@ -392,11 +392,6 @@ export const cricket = {
 // URL slug for a project title: "RAG from Scratch" -> "rag-from-scratch".
 export const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-// Countries I have travelled in. Only the count is shown on the site.
-export const travel: { country: string }[] = [
-  'Sweden', 'Norway', 'India', 'Spain', 'Belgium', 'Germany', 'Netherlands', 'Poland', 'Slovenia',
-  'Lithuania', 'UAE', 'Romania', 'Czech Republic', 'Hungary', 'Latvia', 'Denmark', 'Finland',
-].map((country) => ({ country }));
 
 // Spoken languages, as listed on LinkedIn.
 export const languages = [
