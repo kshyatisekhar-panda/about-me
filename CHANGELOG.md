@@ -2,6 +2,14 @@
 
 All notable changes to this site. Versions follow [semantic versioning](https://semver.org).
 
+## 2.1.2 (2026-12-28)
+
+A quieter travel line.
+
+### Changed
+
+- The travel card and the Hobbies page no longer count countries. They now say: exploring the world whenever I can, and seeing the different sides of life.
+
 ## 2.1.1 (2026-12-25)
 
 Better search results.
