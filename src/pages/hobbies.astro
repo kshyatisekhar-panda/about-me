@@ -3,10 +3,25 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { heroPhoto, breakPhoto, photos, closingPhoto, links, cricket } from '../data/profile';
 
+// A mosaic in a six column grid. Each photo gets a shape that suits it: wide shots
+// span more columns, portrait shots more rows. The order is chosen so the rows close
+// without gaps: big + tall, pano + tall, small + small, three talls, square + wide.
+type Shape = 'big' | 'tall' | 'pano' | 'small' | 'square' | 'wide';
+const byName = (name: string) => photos.find((p) => p.src.includes(name))!;
+const tile = (p: { src: string; alt: string; location: string }, shape: Shape) => ({ ...p, shape });
+
 const grid = [
-  { src: breakPhoto.src, alt: breakPhoto.alt, location: breakPhoto.caption, wide: true },
-  ...photos.map((p) => ({ src: p.src, alt: p.alt, location: p.location, wide: false })),
-  { ...closingPhoto, wide: true },
+  tile({ src: breakPhoto.srcSmall, alt: breakPhoto.alt, location: breakPhoto.caption }, 'big'),
+  tile(byName('trolltunga'), 'tall'),
+  tile(byName('prague'), 'pano'),
+  tile(byName('abisko'), 'tall'),
+  tile(byName('seville'), 'small'),
+  tile(byName('stockholm'), 'small'),
+  tile(byName('bled'), 'tall'),
+  tile(byName('budapest'), 'tall'),
+  tile(byName('bruges'), 'tall'),
+  tile(byName('uttarakhand'), 'square'),
+  tile(closingPhoto, 'wide'),
 ];
 
 ---
@@ -63,14 +78,14 @@ const grid = [
             <a href={links.youtube} target="_blank" rel="noopener">Watch on YouTube</a>
           </p>
         </div>
-        <div class="photo-grid hob-grid">
-          {grid.map((photo) => (
-            <figure class:list={{ wide: photo.wide }}>
-              <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
-              <figcaption>{photo.location}</figcaption>
-            </figure>
-          ))}
-        </div>
+      </div>
+      <div class="hob-mosaic">
+        {grid.map((photo) => (
+          <figure class={`hob-tile hob-${photo.shape}`}>
+            <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+            <figcaption>{photo.location}</figcaption>
+          </figure>
+        ))}
       </div>
     </section>
 
