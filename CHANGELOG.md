@@ -2,6 +2,16 @@
 
 All notable changes to this site. Versions follow [semantic versioning](https://semver.org).
 
+## 2.2.0 (2026-12-30)
+
+The travel photographs, shown properly.
+
+### Changed
+
+- The Hobbies page shows the photographs as a mosaic across the whole page. Wide shots span more columns, tall ones more rows, and the place is written on each photo.
+- The travel card on the home page is now three photographs that lead to the Hobbies page.
+- Cricket and videos have simple drawn icons instead of emoji.
+
 ## 2.1.2 (2026-12-28)
 
 A quieter travel line.

@@ -1903,18 +1903,88 @@ kbd {
   padding: 24px 0 96px;
 }
 
-@media (min-width: 861px) {
-  .hob-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .hob-grid figure:not(.wide) img {
-    aspect-ratio: 4 / 5;
-  }
+/* Photo mosaic on /hobbies: six columns, each photo sized to its shape */
+.hob-mosaic {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 120px;
+  grid-auto-flow: row dense;
+  gap: 12px;
+  margin-top: 16px;
 }
 
-.prose-short + .hob-grid {
-  margin-top: 36px;
+.hob-tile {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--paper-2);
+}
+
+.hob-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+.hob-tile:hover img {
+  transform: scale(1.03);
+}
+
+.hob-tile figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 36px 16px 12px;
+  background: linear-gradient(0deg, rgba(8, 10, 24, 0.72), rgba(8, 10, 24, 0));
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hob-big { grid-column: span 4; grid-row: span 4; }
+.hob-tall { grid-column: span 2; grid-row: span 4; }
+.hob-pano { grid-column: span 4; grid-row: span 2; }
+.hob-small { grid-column: span 2; grid-row: span 2; }
+.hob-square { grid-column: span 2; grid-row: span 3; }
+.hob-wide { grid-column: span 4; grid-row: span 3; }
+
+@media (max-width: 860px) {
+  .hob-mosaic {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 110px;
+  }
+
+  .hob-big { grid-column: span 4; grid-row: span 3; }
+  .hob-tall,
+  .hob-square { grid-column: span 2; grid-row: span 3; }
+  .hob-wide { grid-column: span 4; grid-row: span 2; }
+}
+
+@media (max-width: 640px) {
+  .hob-mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 100px;
+    gap: 8px;
+  }
+
+  .hob-big,
+  .hob-wide { grid-column: span 2; grid-row: span 2; }
+  .hob-pano { grid-column: span 2; grid-row: span 1; }
+  .hob-small { grid-column: span 1; grid-row: span 2; }
+  .hob-tall,
+  .hob-square { grid-column: span 1; grid-row: span 3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hob-tile img {
+    transition: none;
+  }
 }
 
 /* About me: a warmer voice, then four numbers */

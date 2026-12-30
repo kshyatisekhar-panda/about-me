@@ -561,7 +561,8 @@ a.h-card:hover {
 
 .h-project:hover .h-project-more,
 .h-beyond-links a:hover,
-.h-beyond-photo:hover .h-beyond-photo-text em {
+.h-beyond-travel:hover .h-beyond-photo-text em,
+.h-beyond-travel:focus-visible .h-beyond-photo-text em {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -663,29 +664,134 @@ a.h-card:hover {
 /* ========== Beyond code ========== */
 .h-beyond {
   display: grid;
-  grid-template-columns: 1fr 1.4fr 1fr;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* Travel: one wide photo and two smaller ones, all one link to /hobbies */
+.h-beyond-travel {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  height: 420px;
+  border-radius: 16px;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+}
+
+.h-beyond-shot {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+
+.h-beyond-shot-main {
+  grid-row: 1 / -1;
+}
+
+.h-beyond-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+.h-beyond-travel:hover .h-beyond-shot img {
+  transform: scale(1.04);
+}
+
+.h-beyond-shot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(8, 10, 24, 0.7), rgba(8, 10, 24, 0) 45%);
+}
+
+.h-beyond-shot-main::after {
+  background: linear-gradient(0deg, rgba(8, 10, 24, 0.85), rgba(8, 10, 24, 0.05) 70%);
+}
+
+.h-beyond-place {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 1;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.h-beyond-photo-text {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 24px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 40ch;
+}
+
+.h-beyond-photo-text strong {
+  font-family: var(--font-head);
+  font-size: 1.6rem;
+}
+
+.h-beyond-photo-text span {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.h-beyond-photo-text em {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* Cricket and videos, stacked beside the photos */
+.h-beyond-side {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
   gap: 16px;
 }
 
 .h-beyond-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
   padding: 26px;
 }
 
 .h-beyond-icon {
-  font-size: 1.8rem;
-  display: block;
-  margin-bottom: 12px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+}
+
+.h-beyond-icon svg {
+  width: 22px;
+  height: 22px;
 }
 
 .h-beyond-card h3 {
-  font-size: 1.2rem;
-  margin-bottom: 8px;
+  font-size: 1.15rem;
+  margin-bottom: 6px;
 }
 
 .h-beyond-card p {
   color: var(--ink-2);
   font-size: 0.95rem;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .h-beyond-links {
@@ -699,60 +805,6 @@ a.h-card:hover {
 .h-beyond-links a {
   color: var(--red);
   text-decoration: none;
-}
-
-.h-beyond-photo {
-  position: relative;
-  overflow: hidden;
-  min-height: 280px;
-  color: #fff !important;
-}
-
-.h-beyond-photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s;
-}
-
-.h-beyond-photo:hover img {
-  transform: scale(1.04);
-}
-
-.h-beyond-photo::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, rgba(8, 10, 24, 0.82), rgba(8, 10, 24, 0.05) 65%);
-}
-
-.h-beyond-photo-text {
-  position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 22px;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.h-beyond-photo-text strong {
-  font-family: var(--font-head);
-  font-size: 1.4rem;
-}
-
-.h-beyond-photo-text span {
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.h-beyond-photo-text em {
-  font-style: normal;
-  font-weight: 600;
-  font-size: 0.9rem;
 }
 
 /* ========== Contact ========== */
@@ -826,6 +878,10 @@ a.h-card:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .h-beyond-travel {
+    height: 360px;
+  }
+
   /* Portrait moves above the text on small screens */
   .h-hero-content {
     grid-template-columns: minmax(0, 1fr);
@@ -845,6 +901,18 @@ a.h-card:hover {
 }
 
 @media (max-width: 520px) {
+  /* Travel photos: the main one on top, the two others side by side below it */
+  .h-beyond-travel {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 260px 140px;
+    height: auto;
+  }
+
+  .h-beyond-shot-main {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+
   .h-projects,
   .h-earlier,
   .h-skills,

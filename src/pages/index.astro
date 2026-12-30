@@ -15,6 +15,7 @@ import {
   openSource,
   yearLog,
   photos,
+  breakPhoto,
   slugify,
   caseStudies,
 } from '../data/profile';
@@ -54,7 +55,12 @@ const posts = (await getCollection('blog'))
 const formatDate = (date: string) =>
   new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
-const travelPhoto = photos.find((p) => p.src.includes('trolltunga')) ?? photos[0];
+// Beyond code: one wide travel photo with two smaller ones beside it, all linking to /hobbies.
+const pick = (name: string) => photos.find((p) => p.src.includes(name)) ?? photos[0];
+const travelMain = { src: breakPhoto.srcSmall, alt: breakPhoto.alt };
+const travelSide = [pick('abisko'), pick('bled')];
+// Every photograph on /hobbies: the break photo, the grid and the closing photo.
+const photoCount = photos.length + 2;
 const skillRows = skills.filter((row) => row.group !== 'Exploring');
 ---
 
@@ -316,29 +322,47 @@ const skillRows = skills.filter((row) => row.group !== 'Exploring');
       <h2 class="h-title" id="beyond-title">Beyond code</h2>
       <p class="h-subtitle">Life isn't only semicolons and deployments.</p>
       <div class="h-beyond">
-        <div class="h-card h-beyond-card">
-          <span class="h-beyond-icon" aria-hidden="true">🏏</span>
-          <h3>Cricket</h3>
-          <p>All rounder in the Swedish Cricket Federation, most weekends of the season.</p>
-          <div class="h-beyond-links">
-            <a href={links.cricket} target="_blank" rel="noopener">Player profile</a>
-            <a href={links.instagram} target="_blank" rel="noopener">Instagram</a>
-          </div>
-        </div>
-        <a class="h-card h-beyond-photo" href="/hobbies">
-          <img src={travelPhoto.src} alt={travelPhoto.alt} loading="lazy" decoding="async" />
-          <span class="h-beyond-photo-text">
-            <strong>Travel</strong>
-            <span>Exploring the world whenever I can, and seeing the different sides of life.</span>
-            <em>See the photographs</em>
+        <a class="h-beyond-travel" href="/hobbies" aria-label={`Travel: see all ${photoCount} photographs`}>
+          <span class="h-beyond-shot h-beyond-shot-main">
+            <img src={travelMain.src} alt={travelMain.alt} loading="lazy" decoding="async" />
+            <span class="h-beyond-photo-text">
+              <strong>Travel</strong>
+              <span>Exploring the world whenever I can, and seeing the different sides of life.</span>
+              <em>See all {photoCount} photographs</em>
+            </span>
           </span>
+          {travelSide.map((p) => (
+            <span class="h-beyond-shot">
+              <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
+              <span class="h-beyond-place">{p.location}</span>
+            </span>
+          ))}
         </a>
-        <div class="h-card h-beyond-card">
-          <span class="h-beyond-icon" aria-hidden="true">🎥</span>
-          <h3>Videos</h3>
-          <p>Travel films I shoot and edit myself, from Lapland to the Norwegian coast.</p>
-          <div class="h-beyond-links">
-            <a href={links.youtube} target="_blank" rel="noopener">YouTube</a>
+        <div class="h-beyond-side">
+          <div class="h-card h-beyond-card">
+            <span class="h-beyond-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5l3 3-9.2 9.2-3-3z"/><path d="M5.3 12.7l-2.1 2.1a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l2.1-2.1"/><path d="M17.5 3.5l1.4-1.4"/><circle cx="17.5" cy="17.5" r="3"/></svg>
+            </span>
+            <div>
+              <h3>Cricket</h3>
+              <p>All rounder in the Swedish Cricket Federation, most weekends of the season.</p>
+              <div class="h-beyond-links">
+                <a href={links.cricket} target="_blank" rel="noopener">Player profile</a>
+                <a href={links.instagram} target="_blank" rel="noopener">Instagram</a>
+              </div>
+            </div>
+          </div>
+          <div class="h-card h-beyond-card">
+            <span class="h-beyond-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg>
+            </span>
+            <div>
+              <h3>Videos</h3>
+              <p>Travel films I shoot and edit myself, from Lapland to the Norwegian coast.</p>
+              <div class="h-beyond-links">
+                <a href={links.youtube} target="_blank" rel="noopener">YouTube</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
