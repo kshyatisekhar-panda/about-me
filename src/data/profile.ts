@@ -136,6 +136,25 @@ export const education = {
   period: '2014 to 2018',
 };
 
+// Newest first. Exam certifications and completed courses; `kind` says which one it is.
+export interface Certification {
+  title: string;
+  issuer: string;
+  kind: string;
+  date: string;
+  url?: string;
+}
+
+export const certifications: Certification[] = [
+  {
+    title: 'Building with the Claude API',
+    issuer: 'Anthropic',
+    kind: 'Course completion',
+    date: 'January 2027',
+    url: 'https://academy.claude.com/verify/ced8c2bf7c1609a944b0bafcf46ec689',
+  },
+];
+
 export const skills = [
   { group: 'AI', items: ['AI agents and orchestration', 'Claude Code', 'Codex', 'GitHub Copilot', 'Claude API', 'Model Context Protocol', 'RAG and hybrid search', 'Embeddings and reranking', 'Retrieval evaluation', 'Kong AI Gateway', 'OpenRouter', 'Ollama'] },
   { group: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'Java'] },

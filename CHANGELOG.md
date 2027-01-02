@@ -2,6 +2,14 @@
 
 All notable changes to this site. Versions follow [semantic versioning](https://semver.org).
 
+## 2.3.0 (2027-01-02)
+
+Certifications on the résumé.
+
+### Added
+
+- The résumé page has a Certifications section. The first entry is Anthropic's course "Building with the Claude API", with a link to verify it.
+
 ## 2.2.0 (2026-12-30)
 
 The travel photographs, shown properly.

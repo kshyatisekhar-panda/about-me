@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { person, links, experience, earlyExperience, education, skills, featured, openSource, languages } from '../data/profile';
+import { person, links, experience, earlyExperience, education, certifications, skills, featured, openSource, languages } from '../data/profile';
 
 const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
@@ -8,7 +8,7 @@ const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
 <BaseLayout title="Résumé" current="resume" description={`Résumé of ${person.name}, ${person.title} in ${person.location}.`}>
   <div class="resume">
     <div class="resume-bar">
-      <span>Updated December 2026. Prints cleanly on A4 and Letter.</span>
+      <span>Updated January 2027. Prints cleanly on A4 and Letter.</span>
       <span class="resume-actions">
         <a class="print-btn" href="/Kshyatisekhar_Panda_Resume.pdf" download>Download PDF</a>
         <button class="print-btn" type="button" id="printBtn">Print</button>
@@ -105,6 +105,21 @@ const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace
           <span>{education.period}</span>
         </div>
         <p class="resume-dim">{education.school}, {education.location}</p>
+      </div>
+    </section>
+
+    <section class="resume-section">
+      <h2>Certifications</h2>
+      <div>
+        {certifications.map((item) => (
+          <div class="resume-job">
+            <div class="resume-job-head">
+              <strong>{item.url ? <a href={item.url} target="_blank" rel="noopener">{item.title}</a> : item.title}</strong>
+              <span>{item.date}</span>
+            </div>
+            <p class="resume-dim">{item.issuer}, {item.kind.toLowerCase()}</p>
+          </div>
+        ))}
       </div>
     </section>
 
